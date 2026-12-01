@@ -15,11 +15,12 @@ import tarfile
 import threading
 import time
 import urllib.request
+import urllib.error
 
 SCENARIO_SHA256 = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
 
 def experiment(request, start, port, tmp, output, binaries, assets, treatment,
-               api_port, etcd_port, cert, key, controller_token, fault_mode, backend_process):
+               api_port, etcd_port, cert, key, controller_token, fault_mode, backend_process, critical_token, pause_seconds):
     count = 8
     state = {'fault': False}
     artifacts = {}
@@ -34,6 +35,9 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
     resume_lock = threading.Lock()
     backend_resume_wall = None
     backend_resume_clock = None
+    critical_stop = threading.Event()
+    critical_thread = None
+    critical_events = []
     def record(event, at=None, **values):
         row = {'event': event, 'time': time.time() if at is None else at, **values}
         with event_lock:
@@ -71,8 +75,66 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         if completed.returncode:
             raise RuntimeError(('CRD installation', crd.name, completed.stderr))
     subprocess.run(kubectl + ['wait', '--for=condition=Established', 'crd', '--all', '--timeout=60s'], check=True, capture_output=True, timeout=70)
-    for namespace in ['flux-system', 'janus-workload']:
+    for namespace in ['flux-system', 'janus-workload', 'janus-critical']:
         checked('POST', '/api/v1/namespaces', {'apiVersion': 'v1', 'kind': 'Namespace', 'metadata': {'name': namespace}})
+    critical_path = '/api/v1/namespaces/janus-critical/configmaps/recovery-probe'
+    checked('POST', '/api/v1/namespaces/janus-critical/configmaps', {
+        'apiVersion': 'v1', 'kind': 'ConfigMap', 'metadata': {'name': 'recovery-probe'}, 'data': {'sequence': '0'}})
+    checked('POST', '/apis/rbac.authorization.k8s.io/v1/namespaces/janus-critical/roles', {
+        'apiVersion': 'rbac.authorization.k8s.io/v1', 'kind': 'Role', 'metadata': {'name': 'recovery-probe'},
+        'rules': [{'apiGroups': [''], 'resources': ['configmaps'], 'resourceNames': ['recovery-probe'], 'verbs': ['get', 'update']}]})
+    checked('POST', '/apis/rbac.authorization.k8s.io/v1/namespaces/janus-critical/rolebindings', {
+        'apiVersion': 'rbac.authorization.k8s.io/v1', 'kind': 'RoleBinding', 'metadata': {'name': 'recovery-probe'},
+        'roleRef': {'apiGroup': 'rbac.authorization.k8s.io', 'kind': 'Role', 'name': 'recovery-probe'},
+        'subjects': [{'kind': 'ServiceAccount', 'namespace': 'janus-critical', 'name': 'recovery'}]})
+
+    def critical_client():
+        context = ssl.create_default_context(cafile=str(cert))
+        sequence = 0
+        while not critical_stop.is_set():
+            started = time.time()
+            clock = time.monotonic()
+            event = {'started': started, 'sequence': sequence}
+            try:
+                headers = {'Authorization': 'Bearer ' + critical_token, 'Content-Type': 'application/json'}
+                endpoint = f'https://127.0.0.1:{api_port}' + critical_path
+                with urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers), context=context, timeout=2) as response:
+                    resource = json.load(response)
+                resource['data']['sequence'] = str(sequence)
+                update = urllib.request.Request(endpoint, headers=headers, data=json.dumps(resource).encode(), method='PUT')
+                with urllib.request.urlopen(update, context=context, timeout=2) as response:
+                    event['status'] = response.status
+            except urllib.error.HTTPError as error:
+                event['status'] = error.code
+                error.close()
+            except (OSError, urllib.error.URLError) as error:
+                event['error'] = type(error).__name__
+            event['duration_seconds'] = time.monotonic() - clock
+            event['finished'] = time.time()
+            critical_events.append(event)
+            sequence += 1
+            critical_stop.wait(max(0, 1 - (time.monotonic() - clock)))
+
+    def verify_critical_authority():
+        context = ssl.create_default_context(cafile=str(cert))
+        checks = {}
+        for path, expected in [
+            (critical_path, 200),
+            ('/api/v1/namespaces/janus-workload/configmaps', 403),
+            ('/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations', 403),
+        ]:
+            probe = urllib.request.Request(f'https://127.0.0.1:{api_port}' + path,
+                headers={'Authorization': 'Bearer ' + critical_token})
+            try:
+                with urllib.request.urlopen(probe, context=context, timeout=5) as response:
+                    status = response.status
+            except urllib.error.HTTPError as error:
+                status = error.code
+                error.close()
+            checks[path] = status
+            if status != expected:
+                raise RuntimeError(('Critical-client authority check', path, status, expected))
+        (output / 'critical-authority.json').write_text(json.dumps(checks, indent=2))
     checked('POST', '/apis/rbac.authorization.k8s.io/v1/clusterrolebindings', {
         'apiVersion': 'rbac.authorization.k8s.io/v1', 'kind': 'ClusterRoleBinding',
         'metadata': {'name': 'janus-controller'},
@@ -194,8 +256,9 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         (output / f'{name}-apiserver.prom').write_text(metrics)
         with urllib.request.urlopen(f'http://127.0.0.1:{etcd_port}/metrics', timeout=5) as response:
             (output / f'{name}-etcd.prom').write_bytes(response.read())
-        with urllib.request.urlopen(f'http://127.0.0.1:{metrics_port}/metrics', timeout=5) as response:
-            (output / f'{name}-controller.prom').write_bytes(response.read())
+        if controller_process.poll() is None:
+            with urllib.request.urlopen(f'http://127.0.0.1:{metrics_port}/metrics', timeout=5) as response:
+                (output / f'{name}-controller.prom').write_bytes(response.read())
         (output / f'{name}-kustomizations.json').write_text(json.dumps(checked('GET', ks_path), indent=2))
         (output / f'{name}-configmaps.json').write_text(json.dumps(checked('GET', '/api/v1/namespaces/janus-workload/configmaps'), indent=2))
 
@@ -261,7 +324,9 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         (output / 'treatment.json').write_text(json.dumps({'treatment': treatment, 'apps': count,
             'objects': count * 4, 'interval': '10s', 'retryInterval': '30s' if treatment == 'tuned' else '10s (inherits interval)',
             'concurrent': 1 if treatment == 'tuned' else 4,
-            'fault_seconds': 35 if fault_mode == 'admission' else 10,
+            'fault_seconds': 35 if fault_mode == 'admission' else pause_seconds,
+            'controller_during_fault': treatment != 'fault-only',
+            'critical_identity': 'system:serviceaccount:janus-critical:recovery',
             'fault_mode': fault_mode, 'controller_sha256': digest,
             'scenario_sha256': SCENARIO_SHA256,
             'crd_sha256': crd_hashes, 'controller_image': 'ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e'}, indent=2))
@@ -269,12 +334,15 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             'meminfo': pathlib.Path('/proc/meminfo').read_text()}, indent=2))
         metrics_port = port()
         environment = dict(os.environ, KUBECONFIG=str(kubeconfig), RUNTIME_NAMESPACE='flux-system')
-        start('flux', [str(controller),
+        controller_process = start('flux', [str(controller),
             '--metrics-addr=127.0.0.1:' + str(metrics_port), '--health-addr=127.0.0.1:' + str(port()),
             '--concurrent=' + ('1' if treatment == 'tuned' else '4'), '--log-level=info'], env=environment)
         record('controller_started', treatment=treatment)
         wait_convergence(1, 120)
         record('baseline_converged')
+        verify_critical_authority()
+        critical_thread = threading.Thread(target=critical_client)
+        critical_thread.start()
         snapshot('healthy')
         record('healthy_started')
         healthy_deadline = time.monotonic() + 35
@@ -286,6 +354,10 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             raise RuntimeError('healthy revision did not converge during observation window')
         record('healthy_ended')
         snapshot('healthy-end')
+        if treatment == 'fault-only':
+            controller_process.terminate()
+            controller_process.wait(timeout=15)
+            record('controller_stopped_for_control')
         if fault_mode == 'admission':
             state['fault'] = True
             fault_deadline = time.monotonic() + 35
@@ -300,23 +372,40 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             # this thread is descheduled during fault setup.
             with resume_lock:
                 backend_paused = True
-                resume_timer = threading.Timer(10, resume_backend)
+                resume_timer = threading.Timer(pause_seconds, resume_backend)
                 resume_timer.start()
                 backend_process.send_signal(signal.SIGSTOP)
-            fault_deadline = time.monotonic() + 10
+            fault_deadline = time.monotonic() + pause_seconds
             record('fault_started', mode=fault_mode)
         time.sleep(max(0, fault_deadline - time.monotonic()))
         state['fault'] = False
         resume_backend()
         recovery = backend_resume_clock if fault_mode == 'etcd-pause' else time.monotonic()
         record('fault_ended', at=backend_resume_wall if fault_mode == 'etcd-pause' else None)
+        recovery_wall = backend_resume_wall if fault_mode == 'etcd-pause' else time.time()
         snapshot('recovery-start')
-        wait_convergence(3, 120)
-        record('recovered', convergence_seconds=time.monotonic() - recovery)
+        target_revision = 2 if treatment == 'fault-only' else 3
+        wait_convergence(target_revision, 120)
+        critical_deadline = recovery_wall + 15
+        while not any(event.get('status') == 200 and event['started'] >= recovery_wall
+                      and event['finished'] <= critical_deadline for event in critical_events):
+            if time.time() >= critical_deadline:
+                raise RuntimeError('Recovery-critical client failed to recover')
+            time.sleep(0.1)
+        record('recovered', convergence_seconds=time.monotonic() - recovery,
+               workload_convergence_applicable=treatment != 'fault-only', expected_revision=target_revision)
+        time.sleep(max(0, critical_deadline - time.time()))
+        record('critical_observation_ended')
         snapshot('recovered')
     finally:
         state['fault'] = False
         resume_backend()
+        critical_stop.set()
+        if critical_thread:
+            critical_thread.join(timeout=10)
+            if critical_thread.is_alive():
+                raise RuntimeError('Critical client did not stop')
+        (output / 'critical-client.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in critical_events))
         if resume_timer:
             resume_timer.cancel()
             resume_timer.join()

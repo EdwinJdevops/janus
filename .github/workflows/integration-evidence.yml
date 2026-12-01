@@ -1,6 +1,14 @@
 name: Integration evidence
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Experiment profile
+        type: choice
+        default: admission
+        options:
+          - admission
+          - causal
 permissions:
   contents: read
 jobs:
@@ -17,11 +25,23 @@ jobs:
             --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
             --output "$RUNNER_TEMP/janus-evidence/admission"
       - name: Verify native controller treatments
+        if: inputs.profile == 'admission'
         run: |
           for treatment in default tuned; do
             python3 experiments/admission-contract/run.py \
               --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
               --flux-assets "$RUNNER_TEMP/janus-assets/flux" \
+              --treatment "$treatment" \
+              --output "$RUNNER_TEMP/janus-evidence/$treatment"
+          done
+      - name: Verify fault-only and recovery-critical comparison
+        if: inputs.profile == 'causal'
+        run: |
+          for treatment in fault-only default tuned; do
+            python3 experiments/admission-contract/run.py \
+              --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+              --flux-assets "$RUNNER_TEMP/janus-assets/flux" \
+              --fault-mode etcd-pause --pause-seconds 35 \
               --treatment "$treatment" \
               --output "$RUNNER_TEMP/janus-evidence/$treatment"
           done

@@ -31,6 +31,24 @@ def analyze(directory):
               'cleanup': read('cleanup.json'), 'phases': {},
               'recovery_seconds': events['recovered']['time'] - fault_end,
               'reported_observer_recovery_seconds': events['recovered']['convergence_seconds']}
+    result['workload_convergence_applicable'] = events['recovered'].get('workload_convergence_applicable', True)
+    result['workload_convergence_seconds'] = result['recovery_seconds'] if result['workload_convergence_applicable'] else None
+    critical_file = directory / 'critical-client.jsonl'
+    if critical_file.exists():
+        probes = [json.loads(line) for line in critical_file.read_text().splitlines()]
+        critical_phases = dict(phases, recovery=(fault_end, fault_end + 15))
+        result['critical_client'] = {}
+        for phase, (begin, end) in critical_phases.items():
+            samples = [probe for probe in probes if begin <= probe['started'] < end]
+            successful = [probe for probe in samples if probe.get('status') == 200]
+            result['critical_client'][phase] = {
+                'attempts': len(samples), 'successful_updates': len(successful),
+                'status_codes': dict(collections.Counter(str(probe.get('status', probe.get('error'))) for probe in samples)),
+                'p95_cycle_seconds': percentile([probe['duration_seconds'] for probe in samples], 0.95),
+            }
+        recovered = [probe['finished'] - fault_end for probe in probes
+                     if probe.get('status') == 200 and probe['started'] >= fault_end and probe['finished'] <= fault_end + 15]
+        result['critical_client']['first_post_fault_success_seconds'] = min(recovered) if recovered else None
     if resumes:
         result['backend_pause_seconds'] = min(resumes) - events['fault_started']['time']
         result['backend_resume_events'] = len(resumes)

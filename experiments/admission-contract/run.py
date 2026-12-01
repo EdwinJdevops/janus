@@ -20,9 +20,14 @@ parser = argparse.ArgumentParser(description='Disposable local Kubernetes admiss
 parser.add_argument('--assets', required=True, type=pathlib.Path)
 parser.add_argument('--output', required=True, type=pathlib.Path)
 parser.add_argument('--flux-assets', type=pathlib.Path, help='Run Flux baseline using CRDs and controller binary in this directory')
-parser.add_argument('--treatment', choices=['default', 'tuned'], default='default')
+parser.add_argument('--treatment', choices=['default', 'tuned', 'fault-only'], default='default')
 parser.add_argument('--fault-mode', choices=['admission', 'etcd-pause'], default='admission')
+parser.add_argument('--pause-seconds', type=int, default=10)
 args = parser.parse_args()
+if not 1 <= args.pause_seconds <= 60:
+    parser.error('--pause-seconds must be between 1 and 60')
+if args.treatment == 'fault-only' and args.fault_mode != 'etcd-pause':
+    parser.error('fault-only requires --fault-mode etcd-pause')
 BIN = args.assets.resolve()
 OUT = args.output.resolve()
 # Refuse to mix evidence from separate runs.
@@ -64,9 +69,12 @@ def main():
         run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', str(key), '-out', str(cert), '-days', '1', '-subj', '/CN=localhost', '-addext', 'subjectAltName=IP:127.0.0.1,DNS:localhost'])
         token = secrets.token_hex(32)
         controller_token = secrets.token_hex(32)
+        critical_token = secrets.token_hex(32)
         tokens = tmp / 'tokens.csv'
         tokens.write_text(token + ',janus,janus,"system:masters"\n' + controller_token + ',system:serviceaccount:flux-system:controller,flux-controller,"system:serviceaccounts,system:serviceaccounts:flux-system,system:authenticated"\n')
         tokens.chmod(0o600)
+        with tokens.open('a') as stream:
+            stream.write(critical_token + ',system:serviceaccount:janus-critical:recovery,janus-critical,"system:serviceaccounts,system:serviceaccounts:janus-critical,system:authenticated"\n')
         policy = tmp / 'audit.json'
         policy.write_text(json.dumps({'apiVersion': 'audit.k8s.io/v1', 'kind': 'Policy', 'omitStages': ['RequestReceived'], 'rules': [{'level': 'Metadata'}]}))
         ep, peer, ap = port(), port(), port()
@@ -92,6 +100,7 @@ def main():
                 (OUT / 'cleanup.json').write_text(json.dumps({'processes_stopped': all(p.poll() is not None for p in processes), 'pids': [p.pid for p in processes]}))
                 raise
             processes.append(process)
+            return process
         start('etcd', [str(BIN / 'etcd'), '--data-dir', str(tmp / 'etcd'), '--listen-client-urls', f'http://127.0.0.1:{ep}', '--advertise-client-urls', f'http://127.0.0.1:{ep}', '--listen-peer-urls', f'http://127.0.0.1:{peer}', '--initial-advertise-peer-urls', f'http://127.0.0.1:{peer}', '--initial-cluster', f'default=http://127.0.0.1:{peer}'])
         start('apiserver', [str(BIN / 'kube-apiserver'), '--bind-address=127.0.0.1', '--advertise-address=127.0.0.1', f'--secure-port={ap}', f'--etcd-servers=http://127.0.0.1:{ep}', f'--cert-dir={tmp}', f'--tls-cert-file={cert}', f'--tls-private-key-file={key}', f'--token-auth-file={tokens}', '--authorization-mode=RBAC', '--service-cluster-ip-range=10.253.0.0/24', '--service-account-issuer=https://janus.local', f'--service-account-key-file={cert}', f'--service-account-signing-key-file={key}', '--disable-admission-plugins=ServiceAccount', '--endpoint-reconciler-type=none', f'--audit-policy-file={policy}', f'--audit-log-path={OUT / "audit.jsonl"}'])
         context = ssl.create_default_context(cafile=str(cert))
@@ -116,7 +125,7 @@ def main():
                 raise RuntimeError('control plane readiness timeout')
             if args.flux_assets:
                 from flux_baseline import experiment
-                experiment(request, start, port, tmp, OUT, BIN, args.flux_assets.resolve(), args.treatment, ap, ep, cert, key, controller_token, args.fault_mode, processes[0])
+                experiment(request, start, port, tmp, OUT, BIN, args.flux_assets.resolve(), args.treatment, ap, ep, cert, key, controller_token, args.fault_mode, processes[0], critical_token, args.pause_seconds)
                 return
             class Hook(http.server.BaseHTTPRequestHandler):
                 def do_POST(self):

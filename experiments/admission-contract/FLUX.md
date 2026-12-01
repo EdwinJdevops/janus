@@ -68,3 +68,15 @@ Pass `--fault-mode etcd-pause` to replace admission denial with a ten-second sus
 The paired treatments have identical initial manifests, assets and pause duration. Progress before the pause can differ between treatments. This models a complete short backend interruption. Disk latency, network degradation, sustained API-server saturation and production-scale behavior require additional experiments.
 
 The interruption regression check terminates the runner during an active backend pause and verifies exactly one resumption and complete child-process teardown. Run `python3 experiments/admission-contract/check_interruption.py` with the same `--assets`, `--flux-assets` and fresh `--output` arguments. Run analysis unit checks with `python3 -m unittest discover -s experiments/admission-contract -p 'test_*.py'`.
+
+## Fault-only and recovery-critical comparison
+
+Use `--fault-mode etcd-pause --pause-seconds 35` with `--treatment fault-only`, `default`, and `tuned` for matched comparisons. Pause duration defaults to ten seconds and accepts one through sixty seconds. The 35-second profile extends beyond the workload's 15-second reconciliation timeout and the default ten-second retry interval.
+
+Every treatment first establishes the same 32-object workload and healthy revision. The fault-only control then stops the Flux process before publishing the next source revision and injecting the fault. The source revision remains pending in that control. Its expected workload state remains revision 2, and its workload-convergence metric is explicitly inapplicable. Default and tuned treatments must converge to revision 3. Recovery-critical availability is compared across all three treatments.
+
+A separate generated identity, `system:serviceaccount:janus-critical:recovery`, reads and updates only `ConfigMap/janus-critical/recovery-probe`. A namespace Role grants get and update on that resource name. Startup checks verify that the identity can read the probe and receives 403 for workload listing and webhook-configuration listing. The identity has no masters membership and uses the bootstrap service-account APF classification. The webhook's namespace selector excludes this probe.
+
+The probe makes a GET/update cycle at most once per second, with a two-second timeout per HTTP request. Timeouts reduce the actual rate. Raw cycle timestamps, statuses and errors are retained in `critical-client.jsonl`. After backend resumption, a cycle started after the fault must successfully finish within fifteen seconds. This is a fixture acceptance bound, with production SLOs to be defined by an evaluating operator. All treatments retain at least fifteen seconds of post-fault probe observation.
+
+Analysis reports critical-client attempts, successful updates, status distribution, cycle latency and first post-fault success separately from GitOps convergence. Requests are grouped by cycle start time. A hard backend pause tests complete unavailability and recovery. Partial degradation, resource saturation, randomized ordering and independently owned pilots remain separate validation work.
