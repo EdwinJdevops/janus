@@ -12,7 +12,7 @@ Eight Kustomizations each manage four ConfigMaps. Every run performs an initial 
 | Concurrent server-side apply | 4, controller default | 4, controller default |
 | APF | Bootstrap defaults | Dedicated service-account FlowSchema, Limited level, five nominal shares, zero lending, 16 queues, hand size four, queue length 16 |
 
-The defaults treatment uses native controller defaults with an experiment-selected workload interval. It does not represent every Flux installation's configuration. The tuned treatment bundles several changes, so the experiment cannot isolate their individual effects. It has no competing API workload, so APF saturation and recovery-critical request protection are untested.
+The defaults treatment uses native controller defaults with an experiment-selected workload interval. It does not represent every Flux installation's configuration. The tuned treatment bundles several changes, so the experiment cannot isolate their individual effects. The original admission comparison had no competing API workload. The causal profile adds a low-rate recovery client; APF saturation and protection under partial degradation remain untested.
 
 ## Assets
 
@@ -36,7 +36,7 @@ The four source CRDs come from `fluxcd/source-controller` commit `701d9a9d24763b
 | kustomizations.yaml | dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0 |
 | ocirepositories.yaml | dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886 |
 
-The image digest and executable hash identify the tested inputs. GitHub CLI image attestation verification failed first with a network error and then HTTP 404. Signature/provenance verification remains incomplete.
+The image digest and executable hash identify the tested inputs. Cosign verified the pinned image signature and a separate source-release attestation. Container-image SLSA provenance remains unresolved. Failed attempts, exact identities and verification scope are recorded in [finding 0008](../../docs/findings/0008-security-and-provenance.md).
 
 ## Execute
 
@@ -73,10 +73,12 @@ The interruption regression check terminates the runner during an active backend
 
 Use `--fault-mode etcd-pause --pause-seconds 35` with `--treatment fault-only`, `default`, and `tuned` for matched comparisons. Pause duration defaults to ten seconds and accepts one through sixty seconds. The 35-second profile extends beyond the workload's 15-second reconciliation timeout and the default ten-second retry interval.
 
+Run the complete nine-run local matrix with `bash experiments/admission-contract/run-causal-matrix.sh /path/to/envtest /path/to/flux /path/to/fresh-output-root`. It runs three repetitions in fixed fault-only/default/tuned order. Each run uses a fresh backend. The manual integration workflow's `causal` profile runs one cross-host repetition plus the admission and interruption checks within its twelve-minute timeout.
+
 Every treatment first establishes the same 32-object workload and healthy revision. The fault-only control then stops the Flux process before publishing the next source revision and injecting the fault. The source revision remains pending in that control. Its expected workload state remains revision 2, and its workload-convergence metric is explicitly inapplicable. Default and tuned treatments must converge to revision 3. Recovery-critical availability is compared across all three treatments.
 
 A separate generated identity, `system:serviceaccount:janus-critical:recovery`, reads and updates only `ConfigMap/janus-critical/recovery-probe`. A namespace Role grants get and update on that resource name. Startup checks verify that the identity can read the probe and receives 403 for workload listing and webhook-configuration listing. The identity has no masters membership and uses the bootstrap service-account APF classification. The webhook's namespace selector excludes this probe.
 
 The probe makes a GET/update cycle at most once per second, with a two-second timeout per HTTP request. Timeouts reduce the actual rate. Raw cycle timestamps, statuses and errors are retained in `critical-client.jsonl`. After backend resumption, a cycle started after the fault must successfully finish within fifteen seconds. This is a fixture acceptance bound, with production SLOs to be defined by an evaluating operator. All treatments retain at least fifteen seconds of post-fault probe observation.
 
-Analysis reports critical-client attempts, successful updates, status distribution, cycle latency and first post-fault success separately from GitOps convergence. Requests are grouped by cycle start time. A hard backend pause tests complete unavailability and recovery. Partial degradation, resource saturation, randomized ordering and independently owned pilots remain separate validation work.
+Analysis reports critical-client attempts, successful updates, status distribution, cycle latency and first post-fault success separately from GitOps convergence. Requests are grouped by cycle start time. A successful cycle grouped into the fault phase may finish after resumption; it does not prove availability during the pause. The critical-client recovery window is fixed at fifteen seconds, while the controller recovery phase ends at the recorded recovery event. That event follows convergence polling and the successful critical-client check, so its convergence duration is an observed upper bound. A hard backend pause tests complete unavailability and recovery. Partial degradation, resource saturation, randomized ordering and independently owned pilots remain separate validation work.

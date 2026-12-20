@@ -45,6 +45,7 @@ def analyze(directory):
                 'attempts': len(samples), 'successful_updates': len(successful),
                 'status_codes': dict(collections.Counter(str(probe.get('status', probe.get('error'))) for probe in samples)),
                 'p95_cycle_seconds': percentile([probe['duration_seconds'] for probe in samples], 0.95),
+                'p95_successful_cycle_seconds': percentile([probe['duration_seconds'] for probe in successful], 0.95),
             }
         recovered = [probe['finished'] - fault_end for probe in probes
                      if probe.get('status') == 200 and probe['started'] >= fault_end and probe['finished'] <= fault_end + 15]

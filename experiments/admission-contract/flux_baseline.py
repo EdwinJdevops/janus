@@ -19,6 +19,32 @@ import urllib.error
 
 SCENARIO_SHA256 = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
 
+def stop_fixture(critical_stop, critical_thread, resume_backend, resume_timer, servers):
+    """Attempt every shutdown action even when an earlier action fails."""
+    critical_stop.set()
+    errors = []
+
+    def attempt(action):
+        try:
+            action()
+        except Exception as error:
+            errors.append(error)
+
+    attempt(resume_backend)
+    if critical_thread:
+        attempt(lambda: critical_thread.join(timeout=10))
+        if critical_thread.is_alive():
+            errors.append(RuntimeError('Critical client did not stop'))
+    if resume_timer:
+        attempt(resume_timer.cancel)
+        attempt(resume_timer.join)
+    for server in servers:
+        attempt(server.shutdown)
+        attempt(server.server_close)
+    if errors:
+        raise errors[0]
+
+
 def experiment(request, start, port, tmp, output, binaries, assets, treatment,
                api_port, etcd_port, cert, key, controller_token, fault_mode, backend_process, critical_token, pause_seconds):
     count = 8
@@ -399,19 +425,8 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         snapshot('recovered')
     finally:
         state['fault'] = False
-        resume_backend()
-        critical_stop.set()
-        if critical_thread:
-            critical_thread.join(timeout=10)
-            if critical_thread.is_alive():
-                raise RuntimeError('Critical client did not stop')
+        stop_fixture(critical_stop, critical_thread, resume_backend, resume_timer, servers)
         (output / 'critical-client.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in critical_events))
-        if resume_timer:
-            resume_timer.cancel()
-            resume_timer.join()
-        for server in servers:
-            server.shutdown()
-            server.server_close()
         (output / 'admissions.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in admission_events))
         (output / 'transport.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in transport_events))
         record('fixture_stopped')

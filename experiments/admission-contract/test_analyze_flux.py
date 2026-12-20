@@ -48,7 +48,10 @@ class AuditPhaseTests(unittest.TestCase):
             self.assertEqual(result['phases']['recovery']['overlapping_request_seconds'], 2)
             self.assertIsNone(result['workload_convergence_seconds'])
             self.assertEqual(result['critical_client']['fault']['successful_updates'], 0)
+            self.assertEqual(result['critical_client']['fault']['p95_cycle_seconds'], 2)
+            self.assertIsNone(result['critical_client']['fault']['p95_successful_cycle_seconds'])
             self.assertEqual(result['critical_client']['recovery']['successful_updates'], 1)
+            self.assertAlmostEqual(result['critical_client']['recovery']['p95_successful_cycle_seconds'], 0.2)
             self.assertAlmostEqual(result['critical_client']['first_post_fault_success_seconds'], 1.2)
 
     def test_nearest_rank_percentiles(self):

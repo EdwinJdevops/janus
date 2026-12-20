@@ -2,6 +2,8 @@
 
 Status: OPEN — source paths and release tags must be verified before claims are marked confirmed.
 
+Status reconciliation, December 20, 2026: findings 0005–0009 provide real admission and Flux execution evidence, pinned runtime hashes and recovery measurements. S01/S02 have executable coverage for the documented CREATE/outage cases. The full version-pinned source call graphs and broader operation matrix in this register remain open; passing fixtures alone do not close that source-audit requirement. Argo CD is not part of the executed matrix. APF saturation and causal amplification under partial degradation remain unverified.
+
 ## Audit requirements
 
 For each claim record: project, exact release tag and commit SHA, file path and lines, execution path, evidence excerpt, behavior under failure, and an executable test or trace. A documentation reference alone is insufficient for a retry-path claim.

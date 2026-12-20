@@ -10,6 +10,8 @@ Six Flux runs against Kubernetes 1.37.0 and etcd 3.7.0 measured a native-control
 
 Six further runs paused the disposable etcd backend for ten seconds. All recovered the final workload state. These runs establish bounded interruption and recovery behavior for this fixture. [Backend experiment and limitations](docs/findings/0007-bounded-backend-interruption.md)
 
+The causal matrix adds a fault-only control and a separate scoped recovery client. Nine local cases and three hosted cases passed retained-evidence verification. All recovered the expected object state and a new critical-client update within fifteen seconds after backend resumption. Native tuning showed substantial variation across hosts and repetitions. [Results and limitations](docs/findings/0009-causal-recovery-controls.md)
+
 The pinned Flux image signature and source-release provenance were verified with Cosign. A plugin-backed source security scan completed with no exploitable findings in its reviewed scope. Its limitations and the subsequent watchdog hardening are recorded in [the verification finding](docs/findings/0008-security-and-provenance.md).
 
 ## Run the experiments
@@ -42,6 +44,8 @@ Determine whether GitOps reconciliation materially amplifies API-server/etcd deg
 5. Validate operator demand before committing to a product mechanism.
 
 No production cluster should be used for fault injection. No cloud resources are provisioned by this repository.
+
+[Launch and CNCF gates](docs/launch-gates.md) distinguish the public engineering preview, production acceptance and foundation submission.
 
 See [falsifiable hypotheses](docs/hypotheses.md), [experiment protocol](docs/experiment-protocol.md), and [architecture decision](docs/decisions/0001-validation-before-implementation.md).
 

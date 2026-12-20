@@ -1,22 +1,16 @@
-# Experiment readiness checklist
+# Experiment readiness
 
-Status: BLOCKED until environment and instrumentation are verified.
+Updated December 20, 2026. Local fixture execution is verified. Production intervention and independently owned evaluation remain open.
 
-## Prerequisites
+| Gate | Recorded state |
+| --- | --- |
+| Pinned inputs | Kubernetes 1.37.0, etcd 3.7.0 and Flux kustomize-controller 1.10.1 have version and checksum records. Argo CD is outside the executed matrix. |
+| Isolated infrastructure | Disposable loopback API server and etcd, temporary credentials, no existing kubeconfig. Trusted single-user experimental host only. |
+| Baseline and fault evidence | Healthy/fault/recovery audit records, metrics, timestamps, final state and input hashes retained. |
+| Bounded failure and cleanup | Ten- and thirty-five-second backend pauses, watchdog resumption, interruption teardown and recorded child cleanup verified. SIGKILL and hostile local-user isolation are outside this guarantee. |
+| Recovery-critical identity | A separate non-exempt scoped client is measured in all three causal treatments. Authority probes return 200/403/403. |
+| Causal comparison | Nine local cases and three hosted cases verified. Complete backend interruption establishes recovery behavior; partial degradation and incremental intervention benefit remain open. |
+| Cloud cost | No cloud infrastructure is required or provisioned by this fixture. A cloud experiment needs an explicit bounded resource plan. |
+| Operator evaluation | No interviews, incident artifacts or independent pilot commitments recorded. |
 
-- [ ] Pin Kubernetes, etcd, Argo CD and Flux release tags and image digests.
-- [ ] Verify cloud promotional credit or approve an explicit spending cap.
-- [ ] Provision disposable, isolated infrastructure only.
-- [ ] Capture baseline resource and API metrics before injecting faults.
-- [ ] Establish a tested cleanup procedure and automatic teardown deadline.
-- [ ] Identify recovery-critical requests and correctness checks.
-- [ ] Establish maximum fault duration and abort criteria.
-- [ ] Capture machine-readable run manifests, metrics, logs, and timestamps.
-
-## First experiment
-
-A: baseline controller defaults.
-B: tuned APF and controller limits.
-C and D: candidate mechanisms only after source audit and safety tests.
-
-Do not claim representative high-scale Kubernetes behavior from a single small VM. Do not apply fault injection to production infrastructure.
+See [causal results](findings/0009-causal-recovery-controls.md) and [delivery acceptance](delivery-acceptance.md). A small local control plane cannot establish representative high-scale Kubernetes behavior. Fault injection must remain confined to disposable infrastructure.

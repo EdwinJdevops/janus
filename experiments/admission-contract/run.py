@@ -26,6 +26,8 @@ parser.add_argument('--pause-seconds', type=int, default=10)
 args = parser.parse_args()
 if not 1 <= args.pause_seconds <= 60:
     parser.error('--pause-seconds must be between 1 and 60')
+if args.treatment == 'fault-only' and not args.flux_assets:
+    parser.error('fault-only requires --flux-assets')
 if args.treatment == 'fault-only' and args.fault_mode != 'etcd-pause':
     parser.error('fault-only requires --fault-mode etcd-pause')
 BIN = args.assets.resolve()
