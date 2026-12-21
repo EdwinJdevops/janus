@@ -62,3 +62,61 @@ class AuditPhaseTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class PulseAccountingTests(unittest.TestCase):
+    def test_cross_boundary_cycle_and_pulses(self):
+        from analyze_flux import pulse_summary
+        timeline = [
+            {'event':'backend_pulse_paused','cycle':0,'time':0,'monotonic':100},
+            {'event':'backend_pulse_resumed','cycle':0,'time':.25,'monotonic':100.25},
+            {'event':'source_revision_published','time':1},
+        ]
+        probes = [
+            {'started':0,'finished':.3,'status':200,'duration_seconds':.3},
+            {'started':9,'finished':11,'status':200,'duration_seconds':2},
+            {'started':2,'finished':4,'error':'TimeoutError','duration_seconds':2},
+        ]
+        result = pulse_summary(timeline, probes, 0, 10)
+        self.assertEqual(result['completed_cycles_inside_fault'], 2)
+        self.assertEqual(result['success_fraction'], .5)
+        self.assertEqual(result['cycles_started_inside_finishing_after_fault'], 1)
+        self.assertEqual(result['cycles_overlapping_a_pause'], 1)
+        self.assertAlmostEqual(result['pause_fraction'], .025)
+        self.assertEqual(result['longest_success_gap_seconds'], 9.7)
+        self.assertTrue(result['source_published_inside_fault'])
+        timeline.pop(1)
+        self.assertEqual(pulse_summary(timeline, probes, 0, 10)['unmatched_pulses'], 1)
+
+class PulseVerifierTests(unittest.TestCase):
+    def test_valid_fixture_rejects_missing_metrics_and_outside_publication(self):
+        from unittest.mock import patch
+        from verify_pulse_evidence import verify
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = pathlib.Path(temporary)
+            data = {
+                'treatment.json': {'treatment':'default','fault_mode':'etcd-pulse','scenario_sha256':'fixture'},
+                'cleanup.json': {'processes_stopped':True},
+                'recovered-configmaps.json': {'items':[{'metadata':{'name':f'app-{a}-cm-{i}'},'data':{'revision':'3'}} for a in range(8) for i in range(4)]},
+                'recovered-kustomizations.json': {'items':[{'metadata':{'name':f'app-{a}'},'status':{'lastAppliedRevision':f'main@sha1:{3:040x}'}} for a in range(8)]},
+                'critical-authority.json': {'/api/v1/namespaces/janus-critical/configmaps/recovery-probe':200,'/api/v1/namespaces/janus-workload/configmaps':403,'/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations':403},
+            }
+            for name, value in data.items():
+                (directory/name).write_text(json.dumps(value))
+            timeline = [{'event':'fault_started','time':0},{'event':'fault_ended','time':35},{'event':'recovered','time':36,'workload_convergence_applicable':True}]
+            (directory/'timeline.jsonl').write_text('\n'.join(map(json.dumps,timeline)))
+            (directory/'critical-client.jsonl').write_text(json.dumps({'started':35.1,'finished':35.2,'status':200}))
+            pulse = {'completed_cycles_inside_fault':30,'success_fraction':1,'longest_success_gap_seconds':1,'pulse_count':35,'unmatched_pulses':0,'duplicate_pulse_events':0,'pause_fraction':.25,'max_pause_seconds':.25,'minimum_pause_seconds':.25,'source_published_inside_fault':True}
+            resources = {c:{'complete_fault_samples':7,'has_complete_baseline':True,'has_complete_end':True,'scrape_errors':0} for c in ('apiserver','etcd')}
+            analysis = {'pulse':pulse,'resource_samples':resources}
+            with patch('verify_pulse_evidence.analyze', return_value=analysis):
+                self.assertTrue(verify(directory)['passed'])
+                resources['etcd']['complete_fault_samples'] = 0
+                self.assertFalse(verify(directory)['passed'])
+                resources['etcd']['complete_fault_samples'] = 7
+                pulse['source_published_inside_fault'] = False
+                self.assertFalse(verify(directory)['passed'])
+
+    def test_empty_metrics_do_not_satisfy_coverage(self):
+        from analyze_flux import resource_summary
+        rows = [{'component':'etcd','phase':'fault','started':i,'finished':i+.1,'values':{}} for i in range(7)]
+        self.assertEqual(resource_summary(rows)['etcd']['complete_fault_samples'], 0)

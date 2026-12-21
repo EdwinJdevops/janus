@@ -17,6 +17,10 @@ files=(
   docs/findings/0007-bounded-backend-interruption.md
   docs/findings/0009-causal-recovery-controls.md
   docs/launch-gates.md
+  docs/experiments/0010-intermittent-backend-protocol.md
+  experiments/admission-contract/backend_fault.py
+  experiments/admission-contract/run-pulse-matrix.py
+  experiments/admission-contract/verify_pulse_evidence.py
   CONTRIBUTING.md
   SECURITY.md
   experiments/admission-contract/FLUX.md

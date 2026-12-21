@@ -18,9 +18,13 @@ The scoped critical client uses a 0.73-second minimum serial cycle spacing in ev
 
 For the measured local matrix use three repetitions with a seeded shuffle of treatments followed by shuffled cyclic rotations, seed 20261221. Every treatment occupies each position once. Save the schedule before execution. Do not reorder or change fault severity after seeing results. This is exploratory and too small to establish general performance guarantees.
 
+Pre-matrix amendment, December 21: the initial local calibration had invalid injection fidelity (41% observed pause fraction and pauses above one second), so it is excluded from treatment comparisons. Logging was on the suspension path; a bounded queue now separates signal scheduling from record I/O, with a slow-recorder regression check. Keep its failed raw evidence and producer hash. A fresh calibration uses the unchanged 250ms/one-second settings and unchanged acceptance bounds. To reduce interference from unrelated local jobs, the planned nine-case measured matrix may execute as three hosted blocks, each running its three treatments on the same fresh runner in the saved balanced order. Host/block effects remain a limitation; do not pool this matrix with local calibration timings. Capture the exact commit and block identity.
+
 ## Measurements and acceptance
 
 Retain the existing audit, object, authority and cleanup evidence. Sample selected API-server/etcd metrics approximately every five seconds during the fault, plus bracketing samples. Include CPU counters, resident memory, APF current queue/executing gauges, pending proposals and backend-commit histogram sum/count. Retain scrape start/end times and errors. Sampling can miss transient queue peaks and creates its own small administrative workload. Counter deltas use actual sample times, not an assumed exact 35-second interval.
+
+The same five-second loop also polls the expected workload state in every treatment. Record the first observation of active revision 3 during the fault separately from the post-fault recovery check. This is polling resolution, not the exact moment of convergence. Fault-only polls revision 2 and makes no revision-3 convergence claim.
 
 Functional calibration requires at least 20 critical cycles both started and finished within the fault window, at least 80% successful among those completed cycles, and no gap longer than five seconds between successful completions including fault-window edges. Report incomplete/cross-boundary cycles separately. Also require a successful newly started cycle within fifteen seconds after the whole fault ends, exact expected workload state, authority probes and complete teardown. These bounds are fixture calibration criteria, not operator SLOs or evidence of product benefit.
 
