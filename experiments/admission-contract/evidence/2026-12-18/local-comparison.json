@@ -1,0 +1,1309 @@
+[
+  {
+    "run": "causal-matched-1-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        900,
+        905,
+        970
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.321229457855225,
+        "requests": 523,
+        "requests_per_second": 14.806959101580423,
+        "requests_overlapping_phase": 523,
+        "overlapping_status_codes": {
+          "200": 487,
+          "201": 36
+        },
+        "overlapping_request_seconds": 5.364360809326172,
+        "p99_total_latency_of_overlapping_requests_ms": 35.53199768066406,
+        "status_codes": {
+          "200": 487,
+          "201": 36
+        },
+        "verbs": {
+          "patch": 375,
+          "get": 112,
+          "create": 36
+        },
+        "workload_write_requests_including_dry_run": 144,
+        "median_request_latency_ms": 8.080005645751953,
+        "p95_request_latency_ms": 27.40001678466797,
+        "p99_request_latency_ms": 35.53199768066406,
+        "admission_requests_received": 144,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000436544418335,
+        "requests": 4,
+        "requests_per_second": 0.11428428885233137,
+        "requests_overlapping_phase": 4,
+        "overlapping_status_codes": {
+          "504": 4
+        },
+        "overlapping_request_seconds": 136.023118019104,
+        "p99_total_latency_of_overlapping_requests_ms": 34017.19617843628,
+        "status_codes": {
+          "504": 4
+        },
+        "verbs": {
+          "patch": 4
+        },
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": 34001.99592113495,
+        "p95_request_latency_ms": 34017.19617843628,
+        "p99_request_latency_ms": 34017.19617843628,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 16.43135690689087,
+        "requests": 306,
+        "requests_per_second": 18.622929422929875,
+        "requests_overlapping_phase": 306,
+        "overlapping_status_codes": {
+          "200": 287,
+          "201": 19
+        },
+        "overlapping_request_seconds": 4.882179498672485,
+        "p99_total_latency_of_overlapping_requests_ms": 69.86379623413086,
+        "status_codes": {
+          "200": 287,
+          "201": 19
+        },
+        "verbs": {
+          "patch": 227,
+          "create": 19,
+          "get": 60
+        },
+        "workload_write_requests_including_dry_run": 92,
+        "median_request_latency_ms": 12.043476104736328,
+        "p95_request_latency_ms": 39.89982604980469,
+        "p99_request_latency_ms": 69.86379623413086,
+        "admission_requests_received": 92,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 16.43135690689087,
+    "reported_observer_recovery_seconds": 16.431348189000005,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 16.43135690689087,
+    "critical_client": {
+      "healthy": {
+        "attempts": 34,
+        "successful_updates": 34,
+        "status_codes": {
+          "200": 34
+        },
+        "p95_cycle_seconds": 1.310207355999978,
+        "p95_successful_cycle_seconds": 1.310207355999978
+      },
+      "fault": {
+        "attempts": 17,
+        "successful_updates": 0,
+        "status_codes": {
+          "TimeoutError": 17
+        },
+        "p95_cycle_seconds": 2.016873160999978,
+        "p95_successful_cycle_seconds": null
+      },
+      "recovery": {
+        "attempts": 12,
+        "successful_updates": 11,
+        "status_codes": {
+          "200": 11,
+          "TimeoutError": 1
+        },
+        "p95_cycle_seconds": 2.010556192000024,
+        "p95_successful_cycle_seconds": 1.6700149499999952
+      },
+      "first_post_fault_success_seconds": 2.856444835662842
+    },
+    "backend_pause_seconds": 35.000436544418335,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-1-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        541,
+        545,
+        599
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.027804374694824,
+        "requests": 584,
+        "requests_per_second": 16.672469497457275,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 6.711118221282959,
+        "p99_total_latency_of_overlapping_requests_ms": 51.13697052001953,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 7.579684257507324,
+        "p95_request_latency_ms": 34.72399711608887,
+        "p99_request_latency_ms": 51.13697052001953,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000481367111206,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 1.0813853740692139,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 1.0813853740692139,
+    "reported_observer_recovery_seconds": 1.0813795430000255,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 33,
+        "successful_updates": 33,
+        "status_codes": {
+          "200": 33
+        },
+        "p95_cycle_seconds": 1.3357498199999895,
+        "p95_successful_cycle_seconds": 1.3357498199999895
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.1190600280000353,
+        "p95_successful_cycle_seconds": 1.0654340250000018
+      },
+      "recovery": {
+        "attempts": 14,
+        "successful_updates": 13,
+        "status_codes": {
+          "200": 13,
+          "TimeoutError": 1
+        },
+        "p95_cycle_seconds": 2.011148448999961,
+        "p95_successful_cycle_seconds": 1.0562482159999718
+      },
+      "first_post_fault_success_seconds": 0.8622522354125977
+    },
+    "backend_pause_seconds": 35.000481367111206,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-1-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        1366,
+        1371,
+        1418
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.41056489944458,
+        "requests": 465,
+        "requests_per_second": 13.131674157711435,
+        "requests_overlapping_phase": 465,
+        "overlapping_status_codes": {
+          "200": 432,
+          "201": 33
+        },
+        "overlapping_request_seconds": 3.484928846359253,
+        "p99_total_latency_of_overlapping_requests_ms": 27.559995651245117,
+        "status_codes": {
+          "200": 432,
+          "201": 33
+        },
+        "verbs": {
+          "patch": 332,
+          "get": 100,
+          "create": 33
+        },
+        "workload_write_requests_including_dry_run": 132,
+        "median_request_latency_ms": 5.764007568359375,
+        "p95_request_latency_ms": 18.471956253051758,
+        "p99_request_latency_ms": 27.559995651245117,
+        "admission_requests_received": 132,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.002713441848755,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 1,
+        "overlapping_status_codes": {
+          "504": 1
+        },
+        "overlapping_request_seconds": 33.99965810775757,
+        "p99_total_latency_of_overlapping_requests_ms": 34002.57420539856,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 32.41666388511658,
+        "requests": 416,
+        "requests_per_second": 12.83290598546131,
+        "requests_overlapping_phase": 416,
+        "overlapping_status_codes": {
+          "200": 393,
+          "201": 23
+        },
+        "overlapping_request_seconds": 4.038750648498535,
+        "p99_total_latency_of_overlapping_requests_ms": 37.99009323120117,
+        "status_codes": {
+          "200": 393,
+          "201": 23
+        },
+        "verbs": {
+          "patch": 305,
+          "create": 23,
+          "get": 88
+        },
+        "workload_write_requests_including_dry_run": 120,
+        "median_request_latency_ms": 6.636500358581543,
+        "p95_request_latency_ms": 26.225805282592773,
+        "p99_request_latency_ms": 37.99009323120117,
+        "admission_requests_received": 120,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 32.41666388511658,
+    "reported_observer_recovery_seconds": 32.41665288499996,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 32.41666388511658,
+    "critical_client": {
+      "healthy": {
+        "attempts": 30,
+        "successful_updates": 26,
+        "status_codes": {
+          "200": 26,
+          "TimeoutError": 4
+        },
+        "p95_cycle_seconds": 2.010879943000077,
+        "p95_successful_cycle_seconds": 1.4383536330000197
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.013545313999998,
+        "p95_successful_cycle_seconds": 0.3710437820000152
+      },
+      "recovery": {
+        "attempts": 12,
+        "successful_updates": 10,
+        "status_codes": {
+          "200": 10,
+          "TimeoutError": 2
+        },
+        "p95_cycle_seconds": 2.0117373980000366,
+        "p95_successful_cycle_seconds": 1.2175118860000111
+      },
+      "first_post_fault_success_seconds": 0.8634614944458008
+    },
+    "backend_pause_seconds": 35.002713441848755,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-2-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2229,
+        2234,
+        2298
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.0256507396698,
+        "requests": 550,
+        "requests_per_second": 15.702777489786191,
+        "requests_overlapping_phase": 550,
+        "overlapping_status_codes": {
+          "200": 512,
+          "201": 38
+        },
+        "overlapping_request_seconds": 5.959589004516602,
+        "p99_total_latency_of_overlapping_requests_ms": 51.4979362487793,
+        "status_codes": {
+          "200": 512,
+          "201": 38
+        },
+        "verbs": {
+          "patch": 392,
+          "get": 120,
+          "create": 38
+        },
+        "workload_write_requests_including_dry_run": 152,
+        "median_request_latency_ms": 7.880449295043945,
+        "p95_request_latency_ms": 30.328035354614258,
+        "p99_request_latency_ms": 51.4979362487793,
+        "admission_requests_received": 152,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000752210617065,
+        "requests": 7,
+        "requests_per_second": 0.19999570174599368,
+        "requests_overlapping_phase": 8,
+        "overlapping_status_codes": {
+          "504": 4,
+          "200": 4
+        },
+        "overlapping_request_seconds": 139.6926510334015,
+        "p99_total_latency_of_overlapping_requests_ms": 34003.401041030884,
+        "status_codes": {
+          "504": 3,
+          "200": 4
+        },
+        "verbs": {
+          "patch": 7
+        },
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": 1061.6168975830078,
+        "p95_request_latency_ms": 34003.401041030884,
+        "p99_request_latency_ms": 34003.401041030884,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 14.242341756820679,
+        "requests": 237,
+        "requests_per_second": 16.640521906202704,
+        "requests_overlapping_phase": 241,
+        "overlapping_status_codes": {
+          "200": 227,
+          "201": 14
+        },
+        "overlapping_request_seconds": 6.022383213043213,
+        "p99_total_latency_of_overlapping_requests_ms": 981.0469150543213,
+        "status_codes": {
+          "200": 223,
+          "201": 14
+        },
+        "verbs": {
+          "patch": 179,
+          "create": 14,
+          "get": 44
+        },
+        "workload_write_requests_including_dry_run": 73,
+        "median_request_latency_ms": 15.703916549682617,
+        "p95_request_latency_ms": 86.27820014953613,
+        "p99_request_latency_ms": 135.32018661499023,
+        "admission_requests_received": 72,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 14.242341756820679,
+    "reported_observer_recovery_seconds": 14.24233588200002,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 14.242341756820679,
+    "critical_client": {
+      "healthy": {
+        "attempts": 33,
+        "successful_updates": 33,
+        "status_codes": {
+          "200": 33
+        },
+        "p95_cycle_seconds": 1.5829562510000414,
+        "p95_successful_cycle_seconds": 1.5829562510000414
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.0151277469999513,
+        "p95_successful_cycle_seconds": 0.251121970999975
+      },
+      "recovery": {
+        "attempts": 14,
+        "successful_updates": 13,
+        "status_codes": {
+          "200": 13,
+          "TimeoutError": 1
+        },
+        "p95_cycle_seconds": 2.0055071809999845,
+        "p95_successful_cycle_seconds": 0.4290878200000634
+      },
+      "first_post_fault_success_seconds": 0.8896901607513428
+    },
+    "backend_pause_seconds": 35.000752210617065,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-2-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        1871,
+        1877,
+        1924
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.04245185852051,
+        "requests": 584,
+        "requests_per_second": 16.665500529410057,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 6.511305093765259,
+        "p99_total_latency_of_overlapping_requests_ms": 60.688018798828125,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 7.707476615905762,
+        "p95_request_latency_ms": 30.69591522216797,
+        "p99_request_latency_ms": 60.688018798828125,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000773429870605,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.43500375747680664,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.43500375747680664,
+    "reported_observer_recovery_seconds": 0.43499172199994973,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 34,
+        "successful_updates": 34,
+        "status_codes": {
+          "200": 34
+        },
+        "p95_cycle_seconds": 1.4446589650000305,
+        "p95_successful_cycle_seconds": 1.4446589650000305
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.01526315600006,
+        "p95_successful_cycle_seconds": 0.6962350930000412
+      },
+      "recovery": {
+        "attempts": 15,
+        "successful_updates": 15,
+        "status_codes": {
+          "200": 15
+        },
+        "p95_cycle_seconds": 0.9078674590000446,
+        "p95_successful_cycle_seconds": 0.9078674590000446
+      },
+      "first_post_fault_success_seconds": 0.41693544387817383
+    },
+    "backend_pause_seconds": 35.000773429870605,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-2-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2701,
+        2706,
+        2760
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 36.21727991104126,
+        "requests": 524,
+        "requests_per_second": 14.468231774641156,
+        "requests_overlapping_phase": 524,
+        "overlapping_status_codes": {
+          "200": 488,
+          "201": 36
+        },
+        "overlapping_request_seconds": 3.9454760551452637,
+        "p99_total_latency_of_overlapping_requests_ms": 30.15303611755371,
+        "status_codes": {
+          "200": 488,
+          "201": 36
+        },
+        "verbs": {
+          "patch": 374,
+          "get": 114,
+          "create": 36
+        },
+        "workload_write_requests_including_dry_run": 144,
+        "median_request_latency_ms": 5.296826362609863,
+        "p95_request_latency_ms": 19.572019577026367,
+        "p99_request_latency_ms": 30.15303611755371,
+        "admission_requests_received": 144,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.015907287597656,
+        "requests": 1,
+        "requests_per_second": 0.02855844892970092,
+        "requests_overlapping_phase": 2,
+        "overlapping_status_codes": {
+          "504": 1,
+          "200": 1
+        },
+        "overlapping_request_seconds": 35.01169514656067,
+        "p99_total_latency_of_overlapping_requests_ms": 34001.56497955322,
+        "status_codes": {
+          "200": 1
+        },
+        "verbs": {
+          "patch": 1
+        },
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": 1046.1699962615967,
+        "p95_request_latency_ms": 1046.1699962615967,
+        "p99_request_latency_ms": 1046.1699962615967,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 3.661400318145752,
+        "requests": 179,
+        "requests_per_second": 48.88839909498102,
+        "requests_overlapping_phase": 180,
+        "overlapping_status_codes": {
+          "200": 171,
+          "201": 9
+        },
+        "overlapping_request_seconds": 1.7824642658233643,
+        "p99_total_latency_of_overlapping_requests_ms": 48.017024993896484,
+        "status_codes": {
+          "200": 170,
+          "201": 9
+        },
+        "verbs": {
+          "patch": 138,
+          "create": 9,
+          "get": 32
+        },
+        "workload_write_requests_including_dry_run": 64,
+        "median_request_latency_ms": 7.560968399047852,
+        "p95_request_latency_ms": 25.749921798706055,
+        "p99_request_latency_ms": 38.83004188537598,
+        "admission_requests_received": 64,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 3.661400318145752,
+    "reported_observer_recovery_seconds": 3.6613927419999754,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 3.661400318145752,
+    "critical_client": {
+      "healthy": {
+        "attempts": 30,
+        "successful_updates": 29,
+        "status_codes": {
+          "200": 29,
+          "TimeoutError": 1
+        },
+        "p95_cycle_seconds": 1.9474519700000883,
+        "p95_successful_cycle_seconds": 1.6345868990000554
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.0166922470000372,
+        "p95_successful_cycle_seconds": 0.4872514380000439
+      },
+      "recovery": {
+        "attempts": 15,
+        "successful_updates": 15,
+        "status_codes": {
+          "200": 15
+        },
+        "p95_cycle_seconds": 0.5569782809999424,
+        "p95_successful_cycle_seconds": 0.5569782809999424
+      },
+      "first_post_fault_success_seconds": 0.6798787117004395
+    },
+    "backend_pause_seconds": 35.015907287597656,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-3-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3530,
+        3534,
+        3592
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.125771045684814,
+        "requests": 577,
+        "requests_per_second": 16.426685673306643,
+        "requests_overlapping_phase": 577,
+        "overlapping_status_codes": {
+          "200": 539,
+          "201": 38
+        },
+        "overlapping_request_seconds": 8.246824979782104,
+        "p99_total_latency_of_overlapping_requests_ms": 65.32001495361328,
+        "status_codes": {
+          "200": 539,
+          "201": 38
+        },
+        "verbs": {
+          "patch": 411,
+          "get": 128,
+          "create": 38
+        },
+        "workload_write_requests_including_dry_run": 159,
+        "median_request_latency_ms": 9.594917297363281,
+        "p95_request_latency_ms": 42.09494590759277,
+        "p99_request_latency_ms": 65.32001495361328,
+        "admission_requests_received": 156,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00028944015503,
+        "requests": 6,
+        "requests_per_second": 0.17142715377422957,
+        "requests_overlapping_phase": 10,
+        "overlapping_status_codes": {
+          "200": 5,
+          "504": 4,
+          "201": 1
+        },
+        "overlapping_request_seconds": 140.92088723182678,
+        "p99_total_latency_of_overlapping_requests_ms": 34004.180908203125,
+        "status_codes": {
+          "504": 1,
+          "200": 4,
+          "201": 1
+        },
+        "verbs": {
+          "patch": 5,
+          "create": 1
+        },
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": 1050.9010553359985,
+        "p95_request_latency_ms": 34004.180908203125,
+        "p99_request_latency_ms": 34004.180908203125,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 15.015142440795898,
+        "requests": 246,
+        "requests_per_second": 16.383460960824586,
+        "requests_overlapping_phase": 251,
+        "overlapping_status_codes": {
+          "200": 235,
+          "201": 16
+        },
+        "overlapping_request_seconds": 3.8667032718658447,
+        "p99_total_latency_of_overlapping_requests_ms": 1049.997091293335,
+        "status_codes": {
+          "200": 231,
+          "201": 15
+        },
+        "verbs": {
+          "patch": 183,
+          "create": 15,
+          "get": 48
+        },
+        "workload_write_requests_including_dry_run": 80,
+        "median_request_latency_ms": 11.441946029663086,
+        "p95_request_latency_ms": 38.285017013549805,
+        "p99_request_latency_ms": 52.687883377075195,
+        "admission_requests_received": 80,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 15.015142440795898,
+    "reported_observer_recovery_seconds": 15.015132214999994,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 15.015142440795898,
+    "critical_client": {
+      "healthy": {
+        "attempts": 34,
+        "successful_updates": 34,
+        "status_codes": {
+          "200": 34
+        },
+        "p95_cycle_seconds": 0.9517590719999589,
+        "p95_successful_cycle_seconds": 0.9517590719999589
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.017129311999952,
+        "p95_successful_cycle_seconds": 1.0225742909999553
+      },
+      "recovery": {
+        "attempts": 14,
+        "successful_updates": 14,
+        "status_codes": {
+          "200": 14
+        },
+        "p95_cycle_seconds": 1.4646393849998276,
+        "p95_successful_cycle_seconds": 1.4646393849998276
+      },
+      "first_post_fault_success_seconds": 1.0599803924560547
+    },
+    "backend_pause_seconds": 35.00028944015503,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-3-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3162,
+        3166,
+        3218
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.0441517829895,
+        "requests": 584,
+        "requests_per_second": 16.66469211800055,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 7.316721200942993,
+        "p99_total_latency_of_overlapping_requests_ms": 103.8820743560791,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 8.439421653747559,
+        "p95_request_latency_ms": 34.51108932495117,
+        "p99_request_latency_ms": 103.8820743560791,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000335454940796,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.3128972053527832,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.3128972053527832,
+    "reported_observer_recovery_seconds": 0.3128881860000092,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 34,
+        "successful_updates": 34,
+        "status_codes": {
+          "200": 34
+        },
+        "p95_cycle_seconds": 0.25873154099997464,
+        "p95_successful_cycle_seconds": 0.25873154099997464
+      },
+      "fault": {
+        "attempts": 17,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 16,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.0199475730000813,
+        "p95_successful_cycle_seconds": 2.003671994000115
+      },
+      "recovery": {
+        "attempts": 15,
+        "successful_updates": 15,
+        "status_codes": {
+          "200": 15
+        },
+        "p95_cycle_seconds": 0.2118696079999154,
+        "p95_successful_cycle_seconds": 0.2118696079999154
+      },
+      "first_post_fault_success_seconds": 0.14293885231018066
+    },
+    "backend_pause_seconds": 35.000335454940796,
+    "backend_resume_events": 1
+  },
+  {
+    "run": "causal-matched-3-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "fault_mode": "etcd-pause",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "9259c436b8b58569b2d32943d321d87173071f4fcf22097e92c4f63563281a44",
+      "crd_sha256": {
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3984,
+        3988,
+        4042
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.03591728210449,
+        "requests": 567,
+        "requests_per_second": 16.183392472204805,
+        "requests_overlapping_phase": 567,
+        "overlapping_status_codes": {
+          "200": 528,
+          "201": 39
+        },
+        "overlapping_request_seconds": 4.219264984130859,
+        "p99_total_latency_of_overlapping_requests_ms": 23.411989212036133,
+        "status_codes": {
+          "200": 528,
+          "201": 39
+        },
+        "verbs": {
+          "patch": 404,
+          "get": 124,
+          "create": 39
+        },
+        "workload_write_requests_including_dry_run": 156,
+        "median_request_latency_ms": 5.630970001220703,
+        "p95_request_latency_ms": 18.80192756652832,
+        "p99_request_latency_ms": 23.411989212036133,
+        "admission_requests_received": 156,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00250864028931,
+        "requests": 2,
+        "requests_per_second": 0.05713876169715216,
+        "requests_overlapping_phase": 3,
+        "overlapping_status_codes": {
+          "504": 1,
+          "200": 1,
+          "201": 1
+        },
+        "overlapping_request_seconds": 35.992335081100464,
+        "p99_total_latency_of_overlapping_requests_ms": 34001.84106826782,
+        "status_codes": {
+          "200": 1,
+          "201": 1
+        },
+        "verbs": {
+          "patch": 1,
+          "create": 1
+        },
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": 1067.3519372940063,
+        "p95_request_latency_ms": 1072.0829963684082,
+        "p99_request_latency_ms": 1072.0829963684082,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 4.709009885787964,
+        "requests": 175,
+        "requests_per_second": 37.16280157494659,
+        "requests_overlapping_phase": 177,
+        "overlapping_status_codes": {
+          "200": 168,
+          "201": 9
+        },
+        "overlapping_request_seconds": 2.134760618209839,
+        "p99_total_latency_of_overlapping_requests_ms": 1062.6208782196045,
+        "status_codes": {
+          "200": 167,
+          "201": 8
+        },
+        "verbs": {
+          "patch": 135,
+          "get": 32,
+          "create": 8
+        },
+        "workload_write_requests_including_dry_run": 64,
+        "median_request_latency_ms": 8.147954940795898,
+        "p95_request_latency_ms": 32.614946365356445,
+        "p99_request_latency_ms": 40.0850772857666,
+        "admission_requests_received": 64,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 4.709009885787964,
+    "reported_observer_recovery_seconds": 4.709002583000029,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 4.709009885787964,
+    "critical_client": {
+      "healthy": {
+        "attempts": 34,
+        "successful_updates": 33,
+        "status_codes": {
+          "200": 33,
+          "TimeoutError": 1
+        },
+        "p95_cycle_seconds": 1.5476026149999598,
+        "p95_successful_cycle_seconds": 0.5942607109998335
+      },
+      "fault": {
+        "attempts": 18,
+        "successful_updates": 1,
+        "status_codes": {
+          "TimeoutError": 17,
+          "200": 1
+        },
+        "p95_cycle_seconds": 2.020142577000115,
+        "p95_successful_cycle_seconds": 0.6464074619998428
+      },
+      "recovery": {
+        "attempts": 15,
+        "successful_updates": 15,
+        "status_codes": {
+          "200": 15
+        },
+        "p95_cycle_seconds": 1.216333991000056,
+        "p95_successful_cycle_seconds": 1.216333991000056
+      },
+      "first_post_fault_success_seconds": 0.5628523826599121
+    },
+    "backend_pause_seconds": 35.00250864028931,
+    "backend_resume_events": 1
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "recorded": "2026-12-20",
+  "run": "release-2026-12-20-tuned",
+  "scenario_sha256": "c04e34d1dade5f0d81bd6918e64e6ca3fa071c9fb4ba0b805780fee6e96fda3c",
+  "outcome": "failed",
+  "error": "etcd bbolt fatal commit: no space left on device",
+  "observed_at": "recovery-start snapshot failed with connection refused",
+  "temporary_filesystem": "/tmp tmpfs, approximately 1.5GiB",
+  "cleanup_processes_stopped": true,
+  "excluded_from_performance_comparison": true,
+  "retry": "fresh output directory with disk-backed TMPDIR under /var/tmp",
+  "evidence": [
+    "release-2026-12-20-tuned/etcd.log",
+    "release-2026-12-20-tuned/timeline.jsonl",
+    "release-2026-12-20-tuned/cleanup.json"
+  ]
+}

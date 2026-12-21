@@ -15,9 +15,16 @@ files=(
   docs/findings/0005-real-admission-contract.md
   docs/findings/0006-flux-native-controls.md
   docs/findings/0007-bounded-backend-interruption.md
+  docs/findings/0009-causal-recovery-controls.md
+  docs/launch-gates.md
+  CONTRIBUTING.md
+  SECURITY.md
   experiments/admission-contract/FLUX.md
   experiments/admission-contract/evidence/2026-11-22/native-comparison.json
   experiments/admission-contract/evidence/2026-11-22/backend-comparison.json
+  experiments/admission-contract/evidence/2026-12-18/local-comparison.json
+  experiments/admission-contract/evidence/2026-12-18/hosted-comparison.json
+  experiments/admission-contract/evidence/2026-12-18/retained-verification.json
 )
 for file in "${files[@]}"; do
   if [[ ! -s "$file" ]]; then
