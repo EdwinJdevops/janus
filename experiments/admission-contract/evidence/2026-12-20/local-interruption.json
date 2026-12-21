@@ -1,0 +1,6 @@
+{
+  "interrupted_during_backend_pause": true,
+  "backend_resume_events": 1,
+  "processes_stopped": true,
+  "runner_exit_code": -2
+}

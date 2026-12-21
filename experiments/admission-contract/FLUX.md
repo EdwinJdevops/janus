@@ -50,6 +50,8 @@ python3 experiments/admission-contract/run.py \
 
 Repeat with `--treatment tuned`. Use identical assets and a new output directory for every run. For repeated local experiments, copying binaries to a Linux-native temporary directory avoids measuring Windows shared-filesystem binary loading overhead. Keep treatment order and host conditions in the evidence.
 
+Check free disk space and whether the temporary directory is memory-backed before copying large runtime assets or starting etcd. On WSL, a small `/tmp` tmpfs can fill even when the host disk has free space. Use a fresh directory on a Linux disk filesystem and set `TMPDIR` there for the runner when needed. Preserve failed attempts rather than reusing their output directories. A December 20 local tuned attempt failed with etcd ENOSPC on a 1.5GiB `/tmp` tmpfs; its cleanup record reports all children stopped. The retry uses a separate output directory and disk-backed temporary storage.
+
 The harness captures metadata-level API audit events, controller logs, controller/API-server/etcd metric snapshots, manifests, final object/status snapshots, fault timestamps, binary and CRD hashes, and child-process cleanup status. Audit records attribute the controller to `system:serviceaccount:flux-system:controller`, which has a disposable cluster-admin binding and passes through APF. The harness administrator uses a separate exempt identity. Admission events are buffered in memory and persisted after fixture shutdown to keep disk writes off the response path.
 
 ```bash

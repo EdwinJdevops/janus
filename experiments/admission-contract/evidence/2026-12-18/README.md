@@ -6,6 +6,6 @@ These files analyze experiments recorded on December 1, 2026. Analysis and indep
 - `hosted-comparison.json` contains the separate repetition from GitHub Actions run 46673522263.
 - `retained-verification.json` verifies all twelve cases against saved raw snapshots, timelines, critical-client observations and authority checks.
 
-See [finding 0009](../../../../../docs/findings/0009-causal-recovery-controls.md) for phase accounting, snapshot-readiness limits and interpretation. `workload_convergence_seconds` is an observed upper bound through polling and the critical-client recovery check. Successful critical cycles grouped by start time during the fault may finish after resume. No successful cycle began and finished entirely during the backend pause.
+See [finding 0009](../../../../docs/findings/0009-causal-recovery-controls.md) for phase accounting, snapshot-readiness limits and interpretation. `workload_convergence_seconds` is an observed upper bound through polling and the critical-client recovery check. Successful critical cycles grouped by start time during the fault may finish after resume. No successful cycle began and finished entirely during the backend pause.
 
 These compact files cannot recreate raw audit events. Retained raw evidence is preserved separately in the originating workspace; hosted artifacts originally had seven-day retention. Fresh execution is available through the pinned preparation scripts and manual integration workflow.

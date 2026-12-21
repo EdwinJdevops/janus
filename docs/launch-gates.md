@@ -6,7 +6,7 @@ Verified December 20, 2026. A public engineering preview, production effectivene
 
 Implemented software includes a disposable real Kubernetes admission fixture, pinned Flux experiments, fault-only/default/tuned treatments, scoped recovery client, phase analyzer, retained-evidence verifier and manual hosted integration workflow. The repository is public and Apache-2.0 licensed. Findings document passing checks, failed attempts and scope limits.
 
-The December 1 causal matrix contains nine local cases and three hosted cases. Retained-file verification passed all twelve. The latest lifecycle changes require a fresh functional repetition and interruption check; historical measurements retain their original scenario hash. Publishing a preview does not assert production recovery protection or incremental benefit.
+The December 1 causal matrix contains nine local cases and three hosted cases. Retained-file verification passed all twelve. The lifecycle-hardened source subsequently passed three local cases, interruption teardown and hosted run [50686641666](https://github.com/EdwinJdevops/janus/actions/runs/50686641666). The hosted run includes seven admission cases, three causal cases and interruption teardown; downloaded causal evidence passed independent assertions on December 21. A local tuned attempt failed with etcd ENOSPC, was preserved and was retried successfully using disk-backed temporary storage. Historical measurements retain their original scenario hash. Publishing a preview does not assert production recovery protection or incremental benefit.
 
 ## Production acceptance
 

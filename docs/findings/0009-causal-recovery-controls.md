@@ -52,6 +52,14 @@ No successful critical cycle began and finished entirely inside the backend paus
 
 API request counts exclude watches and other identities and use retained ResponseComplete audit events. They are not total server load. A zero started count can coexist with an overlapping in-flight request. Neither low counts under complete backend suspension nor this small timing sample establish causal retry amplification or benefit from a JANUS intervention.
 
+## Lifecycle-hardened source verification
+
+The hardened producer has scenario SHA256 `c04e34d1dade5f0d81bd6918e64e6ca3fa071c9fb4ba0b805780fee6e96fda3c`, distinct from the historical measured source above. Hosted run [50686641666](https://github.com/EdwinJdevops/janus/actions/runs/50686641666) on commit `e25643a75fb0aa0b8718f5fa5c56f09c329f8785` passed pinned preparation, all seven admission cases, three causal treatments and interruption teardown. Downloaded artifacts passed the retained-evidence verifier on December 21. Five Python unit tests, syntax checks, shell checks and Go race tests passed through the integrity workflow.
+
+Three additional local functional cases passed, including the tuned retry, and local interruption resumed the backend exactly once with all children stopped. The first local tuned attempt failed with an etcd fatal ENOSPC write and a recovery-start metrics connection refusal. Its cleanup record reports all children stopped. The host's `/tmp` is a 1.5GiB tmpfs; the successful retry used disk-backed `TMPDIR` under `/var/tmp` and a fresh output directory. Other local jobs were active, so these functional checks are not pooled with the historical performance sample. The failed attempt remains retained and is explicitly excluded from performance comparisons.
+
+The release evidence directory `2026-12-20` contains local and hosted functional assertions, interruption checks and the failed-attempt summary. The historical curated raw archive contains twelve cases, per-file checksums and the analyzer/verifier inputs; extraction and reanalysis were verified before publication.
+
 ## Remaining causal and delivery gates
 
 1. Exercise controlled partial degradation where the recovery client can remain serviceable, with resource/queue measurements, randomized treatment order and enough repetitions to distinguish noise from effects.
