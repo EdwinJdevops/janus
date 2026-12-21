@@ -46,17 +46,19 @@ def pulse_summary(timeline, probes, begin, end):
     }
 
 
-def resource_summary(samples):
+def resource_summary(samples, fault_window=None):
     result = {}
     for component in sorted({row['component'] for row in samples}):
         rows = sorted([r for r in samples if r['component'] == component], key=lambda r:r['started'])
         good = [r for r in rows if 'values' in r and 'error' not in r]
         required = ('process_cpu_seconds_total', 'process_resident_memory_bytes') + (('apiserver_flowcontrol_current_inqueue_requests', 'apiserver_flowcontrol_current_executing_requests') if component == 'apiserver' else ('etcd_server_proposals_pending', 'etcd_disk_backend_commit_duration_seconds_sum', 'etcd_disk_backend_commit_duration_seconds_count'))
         complete = [r for r in good if all(any(k.startswith(prefix) for k in r['values']) for prefix in required)]
+        fault_complete = [r for r in complete if r['phase'] == 'fault' and
+                          (fault_window is None or fault_window[0] <= r['started'] <= r['finished'] <= fault_window[1])]
         cpu = [r for r in good if 'process_cpu_seconds_total' in r['values']]
         values = [(k,v) for r in good for k,v in r['values'].items()]
         result[component] = {
-            'samples': len(rows), 'complete_fault_samples': sum(r['phase'] == 'fault' for r in complete), 'has_complete_baseline': any(r['phase'] == 'fault-baseline' for r in complete), 'has_complete_end': any(r['phase'] == 'fault-end' for r in complete), 'scrape_errors': sum('error' in r for r in rows),
+            'samples': len(rows), 'complete_fault_samples': len(fault_complete), 'has_complete_baseline': any(r['phase'] == 'fault-baseline' for r in complete), 'has_complete_end': any(r['phase'] == 'fault-end' for r in complete), 'scrape_errors': sum('error' in r for r in rows),
             'max_pending_proposals': max((v for k,v in values if k=='etcd_server_proposals_pending'), default=None),
             'backend_commit_seconds_delta': good[-1]['values'].get('etcd_disk_backend_commit_duration_seconds_sum', 0)-good[0]['values'].get('etcd_disk_backend_commit_duration_seconds_sum', 0) if len(good)>1 and component=='etcd' else None,
             'backend_commit_count_delta': good[-1]['values'].get('etcd_disk_backend_commit_duration_seconds_count', 0)-good[0]['values'].get('etcd_disk_backend_commit_duration_seconds_count', 0) if len(good)>1 and component=='etcd' else None,
@@ -97,11 +99,16 @@ def analyze(directory):
         for phase, (begin, end) in critical_phases.items():
             samples = [probe for probe in probes if begin <= probe['started'] < end]
             successful = [probe for probe in samples if probe.get('status') == 200]
+            completed = [probe for probe in samples if probe['finished'] <= end]
+            completed_successful = [probe for probe in completed if probe.get('status') == 200]
             result['critical_client'][phase] = {
                 'attempts': len(samples), 'successful_updates': len(successful),
                 'status_codes': dict(collections.Counter(str(probe.get('status', probe.get('error'))) for probe in samples)),
                 'p95_cycle_seconds': percentile([probe['duration_seconds'] for probe in samples], 0.95),
                 'p95_successful_cycle_seconds': percentile([probe['duration_seconds'] for probe in successful], 0.95),
+                'completed_inside_window': len(completed),
+                'successful_inside_window': len(completed_successful),
+                'p95_successful_completed_inside_window_seconds': percentile([probe['duration_seconds'] for probe in completed_successful], 0.95),
             }
         recovered = [probe['finished'] - fault_end for probe in probes
                      if probe.get('status') == 200 and probe['started'] >= fault_end and probe['finished'] <= fault_end + 15]
@@ -163,9 +170,9 @@ def analyze(directory):
     if result['treatment'].get('fault_mode') == 'etcd-pulse':
         result['pulse'] = pulse_summary(timeline, probes, events['fault_started']['time'], fault_end)
         observed = events.get('workload_observed_during_fault')
-        result['first_observed_workload_convergence_from_fault_start_seconds'] = observed['time'] - events['fault_started']['time'] if observed else None
+        result['first_observed_workload_convergence_from_fault_start_seconds'] = observed['time'] - events['fault_started']['time'] if observed and events['fault_started']['time'] <= observed['time'] < fault_end else None
         samples_path = directory / 'metrics-samples.jsonl'
-        result['resource_samples'] = resource_summary([json.loads(line) for line in samples_path.read_text().splitlines()]) if samples_path.exists() else {}
+        result['resource_samples'] = resource_summary([json.loads(line) for line in samples_path.read_text().splitlines()], (events['fault_started']['time'], fault_end)) if samples_path.exists() else {}
     return result
 
 
