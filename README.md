@@ -12,6 +12,8 @@ Six further runs paused the disposable etcd backend for ten seconds. All recover
 
 The causal matrix adds a fault-only control and a separate scoped recovery client. Nine local cases and three hosted cases passed retained-evidence verification. All recovered the expected object state and a new critical-client update within fifteen seconds after backend resumption. Native tuning showed substantial variation across hosts and repetitions. [Results and limitations](docs/findings/0009-causal-recovery-controls.md)
 
+A balanced nine-case intermittent-backend matrix preserved 432/432 critical transactions during degradation. Critical-cycle p95 increased, while default and tuned Flux each retained the same 584-request healthy/fault count. This fixture demonstrates serviceable degradation without retry amplification at the tested load. [Protocol, failed calibration and results](docs/findings/0010-intermittent-backend-availability.md)
+
 The pinned Flux image signature and source-release provenance were verified with Cosign. A plugin-backed source security scan completed with no exploitable findings in its reviewed scope. Its limitations and the subsequent watchdog hardening are recorded in [the verification finding](docs/findings/0008-security-and-provenance.md).
 
 ## Run the experiments

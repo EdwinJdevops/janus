@@ -10,10 +10,12 @@ The December 1 causal matrix contains nine local cases and three hosted cases. R
 
 ## Production acceptance
 
+The [balanced intermittent-backend matrix](findings/0010-intermittent-backend-availability.md), verified December 21, preserved 432/432 critical transactions while increasing latency. It demonstrated no request amplification at the tested load. This closes a fixture-calibration step and keeps the attributable-overload gate open.
+
 | Open gate | Required evidence |
 | --- | --- |
-| Attributable degradation | A bounded partial-degradation experiment with recovery traffic still serviceable, randomized treatment order, resource/queue measurements and sufficient repetitions. |
-| Native alternatives | Default and tuned Kubernetes APF/Flux controls compared under the same workload, with recovery access, convergence delay and operational burden measured separately. |
+| Attributable degradation | Intermittent backend availability is now tested with balanced ordering and serviceable recovery traffic. An operator-backed workload/failure scenario that establishes attributable overload remains open. |
+| Native alternatives | Default/tuned comparisons now include complete and intermittent interruption. Neither establishes incremental intervention benefit. Complete the pinned source call graphs and operator-relevant saturation/operational-burden comparison. |
 | JANUS mechanism | A demonstrated gap followed by a deployable, reversible component with minimum authority and an explicit decision/configuration model. No production intervention is implemented today. |
 | Correctness and recovery | Concurrent edits, ownership conflicts, restarts, stale/missing telemetry, partial updates, rollback, termination and version compatibility. |
 | Security and supply chain | Review of the final production surface, dependency/image vulnerability assessment, release verification and resolved provenance scope. Verified Flux image signature and source attestation do not establish image SLSA provenance or absence of vulnerabilities. |

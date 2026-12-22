@@ -64,6 +64,9 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
     critical_stop = threading.Event()
     critical_thread = None
     critical_events = []
+    periodic_fault = None
+    critical_interval = 0.73 if fault_mode == 'etcd-pulse' else 1.0
+    metric_samples = []
     def record(event, at=None, **values):
         row = {'event': event, 'time': time.time() if at is None else at, **values}
         with event_lock:
@@ -139,7 +142,7 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             event['finished'] = time.time()
             critical_events.append(event)
             sequence += 1
-            critical_stop.wait(max(0, 1 - (time.monotonic() - clock)))
+            critical_stop.wait(max(0, critical_interval - (time.monotonic() - clock)))
 
     def verify_critical_authority():
         context = ssl.create_default_context(cafile=str(cert))
@@ -314,6 +317,8 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
 
     def resume_backend():
         nonlocal backend_paused, backend_resume_wall, backend_resume_clock
+        if periodic_fault is not None:
+            periodic_fault.close()
         with resume_lock:
             if backend_paused:
                 backend_process.send_signal(signal.SIGCONT)
@@ -321,6 +326,33 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
                 backend_resume_clock = time.monotonic()
                 backend_paused = False
                 record('backend_resumed', at=backend_resume_wall)
+
+    def sample_metrics(phase):
+        prefixes = ('process_cpu_seconds_total', 'process_resident_memory_bytes',
+                    'apiserver_flowcontrol_current_inqueue_requests',
+                    'apiserver_flowcontrol_current_executing_requests',
+                    'etcd_server_proposals_pending',
+                    'etcd_disk_backend_commit_duration_seconds_sum',
+                    'etcd_disk_backend_commit_duration_seconds_count')
+        for component in ('apiserver', 'etcd'):
+            row = {'phase': phase, 'component': component, 'started': time.time()}
+            try:
+                if component == 'apiserver':
+                    status, body = request('GET', '/metrics')
+                    if status != 200:
+                        raise RuntimeError('metrics HTTP ' + str(status))
+                else:
+                    with urllib.request.urlopen(f'http://127.0.0.1:{etcd_port}/metrics', timeout=5) as response:
+                        body = response.read().decode()
+                row['values'] = {}
+                for line in body.splitlines():
+                    if line.startswith(prefixes):
+                        key, value = line.rsplit(' ', 1)
+                        row['values'][key] = float(value)
+            except (OSError, urllib.error.URLError, RuntimeError) as error:
+                row['error'] = type(error).__name__
+            row['finished'] = time.time()
+            metric_samples.append(row)
 
     try:
         artifact_port = serve(Artifact)
@@ -353,10 +385,16 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             'fault_seconds': 35 if fault_mode == 'admission' else pause_seconds,
             'controller_during_fault': treatment != 'fault-only',
             'critical_identity': 'system:serviceaccount:janus-critical:recovery',
+            'critical_cycle_spacing_seconds': critical_interval,
+            'pulse_pause_seconds': 0.25 if fault_mode == 'etcd-pulse' else None,
+            'pulse_period_seconds': 1.0 if fault_mode == 'etcd-pulse' else None,
             'fault_mode': fault_mode, 'controller_sha256': digest,
             'scenario_sha256': SCENARIO_SHA256,
+            'runner_sha256': hashlib.sha256(pathlib.Path(__file__).with_name('run.py').read_bytes()).hexdigest(),
+            'fault_driver_sha256': hashlib.sha256(pathlib.Path(__file__).with_name('backend_fault.py').read_bytes()).hexdigest() if fault_mode == 'etcd-pulse' else None,
             'crd_sha256': crd_hashes, 'controller_image': 'ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e'}, indent=2))
         (output / 'environment.json').write_text(json.dumps({'kernel': list(os.uname()),
+            'loadavg': list(os.getloadavg()),
             'meminfo': pathlib.Path('/proc/meminfo').read_text()}, indent=2))
         metrics_port = port()
         environment = dict(os.environ, KUBECONFIG=str(kubeconfig), RUNTIME_NAMESPACE='flux-system')
@@ -384,7 +422,24 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
             controller_process.terminate()
             controller_process.wait(timeout=15)
             record('controller_stopped_for_control')
-        if fault_mode == 'admission':
+        if fault_mode == 'etcd-pulse':
+            from backend_fault import PulseFault
+            sample_metrics('fault-baseline')
+            periodic_fault = PulseFault(backend_process, pause_seconds, record=record)
+            periodic_fault.start()
+            fault_deadline = periodic_fault.deadline
+            record('fault_started', at=periodic_fault.started_wall, mode=fault_mode, backend_pid=backend_process.pid)
+            revision(3, artifact_port)
+            record('source_revision_published')
+            observed_during_fault = False
+            while time.monotonic() < fault_deadline:
+                sample_metrics('fault')
+                if converged(2 if treatment == 'fault-only' else 3) and not observed_during_fault:
+                    observed_during_fault = True
+                    record('control_state_observed_during_fault' if treatment == 'fault-only'
+                           else 'workload_observed_during_fault', revision=2 if treatment == 'fault-only' else 3)
+                time.sleep(min(5, max(0, fault_deadline - time.monotonic())))
+        elif fault_mode == 'admission':
             state['fault'] = True
             fault_deadline = time.monotonic() + 35
             record('fault_started', mode=fault_mode)
@@ -407,8 +462,11 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         state['fault'] = False
         resume_backend()
         recovery = backend_resume_clock if fault_mode == 'etcd-pause' else time.monotonic()
-        record('fault_ended', at=backend_resume_wall if fault_mode == 'etcd-pause' else None)
-        recovery_wall = backend_resume_wall if fault_mode == 'etcd-pause' else time.time()
+        recovery_wall = (backend_resume_wall if fault_mode == 'etcd-pause' else
+                         periodic_fault.ended_wall if periodic_fault is not None else time.time())
+        record('fault_ended', at=recovery_wall)
+        if periodic_fault is not None:
+            sample_metrics('fault-end')
         snapshot('recovery-start')
         target_revision = 2 if treatment == 'fault-only' else 3
         wait_convergence(target_revision, 120)
@@ -429,4 +487,6 @@ def experiment(request, start, port, tmp, output, binaries, assets, treatment,
         (output / 'critical-client.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in critical_events))
         (output / 'admissions.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in admission_events))
         (output / 'transport.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in transport_events))
+        if metric_samples:
+            (output / 'metrics-samples.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in metric_samples))
         record('fixture_stopped')

@@ -16,8 +16,8 @@ The next component must have an explicit entry point and deployment model, a doc
 
 | Boundary | Acceptance evidence still needed |
 | --- | --- |
-| Attributable problem | Complete backend-pause control/default/tuned comparison is verified. Partial degradation, randomized ordering and attributable resource amplification remain open. |
-| Recovery access | Separate non-exempt recovery client is verified for complete interruption and resumption. Protection under partial degradation and operator-defined SLOs remain open. |
+| Attributable problem | Complete backend pause and balanced intermittent-availability comparisons are verified. The latter increased critical latency without demonstrating retry amplification. Attributable overload under an operator-backed workload remains open. |
+| Recovery access | Separate non-exempt recovery client is verified through interruption/recovery and the intermittent profile (432/432 in-fault successes). Saturation protection and operator-defined production SLOs remain open. |
 | Desired-state correctness | Exact object and ownership checks after recovery, including concurrent user edits and controller restarts |
 | Mechanism selection | Measured benefit beyond native tuning, with recovery delay and operational burden included |
 | Failure behavior | Freshness validation, missing telemetry, restart, partial update, conflict, rollback and termination cases |

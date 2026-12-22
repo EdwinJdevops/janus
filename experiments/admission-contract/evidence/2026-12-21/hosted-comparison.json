@@ -1,0 +1,1844 @@
+[
+  {
+    "run": "1-1-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2429,
+        2430,
+        2499
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00857448577881,
+        "requests": 584,
+        "requests_per_second": 16.681627532055973,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 2.441026449203491,
+        "p99_total_latency_of_overlapping_requests_ms": 13.827085494995117,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 3.4335851669311523,
+        "p95_request_latency_ms": 8.981943130493164,
+        "p99_request_latency_ms": 13.827085494995117,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.0002121925354,
+        "requests": 584,
+        "requests_per_second": 16.68561312678417,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 3.9590630531311035,
+        "p99_total_latency_of_overlapping_requests_ms": 129.22000885009766,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 3.7785768508911133,
+        "p95_request_latency_ms": 11.564016342163086,
+        "p99_request_latency_ms": 129.22000885009766,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.7036042213439941,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.7036042213439941,
+    "reported_observer_recovery_seconds": 0.7032842210000041,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.7036042213439941,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.00956504999999197,
+        "p95_successful_cycle_seconds": 0.00956504999999197,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.00956504999999197
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.22551185799999018,
+        "p95_successful_cycle_seconds": 0.22551185799999018,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.22551185799999018
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.009521722000002342,
+        "p95_successful_cycle_seconds": 0.009521722000002342,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.009521722000002342
+      },
+      "first_post_fault_success_seconds": 0.6728911399841309
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.22551185799999018,
+      "p95_all_completed_cycle_seconds": 0.22551185799999018,
+      "longest_success_gap_seconds": 0.9767594337463379,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.757766620999988,
+      "pause_fraction": 0.25022038646005074,
+      "max_pause_seconds": 0.2506167309999938,
+      "minimum_pause_seconds": 0.2501452580000034,
+      "max_schedule_slip_seconds": 0.004619939999997769,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.0002121925354
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.388381004333496,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 3.1800000000000006,
+        "cpu_sample_interval_seconds": 35.079158306121826,
+        "max_resident_memory_bytes": 317329408.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 2.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.07513049399999992,
+        "backend_commit_count_delta": 88.0,
+        "cpu_seconds_delta": 0.5999999999999999,
+        "cpu_sample_interval_seconds": 35.04707193374634,
+        "max_resident_memory_bytes": 54788096.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "1-2-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3049,
+        3050,
+        3112
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00835967063904,
+        "requests": 584,
+        "requests_per_second": 16.681729892354586,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 1.9974350929260254,
+        "p99_total_latency_of_overlapping_requests_ms": 9.89985466003418,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.8940439224243164,
+        "p95_request_latency_ms": 7.477045059204102,
+        "p99_request_latency_ms": 9.89985466003418,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00015926361084,
+        "requests": 584,
+        "requests_per_second": 16.68563835957102,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 3.168917655944824,
+        "p99_total_latency_of_overlapping_requests_ms": 91.48216247558594,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 3.0739307403564453,
+        "p95_request_latency_ms": 8.116006851196289,
+        "p99_request_latency_ms": 91.48216247558594,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.7145209312438965,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.7145209312438965,
+    "reported_observer_recovery_seconds": 0.7142208449999998,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.7145209312438965,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.013299537000023065,
+        "p95_successful_cycle_seconds": 0.013299537000023065,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.013299537000023065
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20217676100000403,
+        "p95_successful_cycle_seconds": 0.20217676100000403,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20217676100000403
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.012314261000000215,
+        "p95_successful_cycle_seconds": 0.012314261000000215,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.012314261000000215
+      },
+      "first_post_fault_success_seconds": 0.6472773551940918
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20217676100000403,
+      "p95_all_completed_cycle_seconds": 0.20217676100000403,
+      "longest_success_gap_seconds": 0.9738292694091797,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.75807722799999,
+      "pause_fraction": 0.2502296393006885,
+      "max_pause_seconds": 0.25048817799998346,
+      "minimum_pause_seconds": 0.2501182990000075,
+      "max_schedule_slip_seconds": 0.003968546000010065,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.00015926361084
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.37359094619751,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 3.25,
+        "cpu_sample_interval_seconds": 35.09914946556091,
+        "max_resident_memory_bytes": 312025088.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 1.0,
+        "backend_commit_seconds_delta": 0.07053633699999994,
+        "backend_commit_count_delta": 92.0,
+        "cpu_seconds_delta": 0.6099999999999999,
+        "cpu_sample_interval_seconds": 35.049333810806274,
+        "max_resident_memory_bytes": 53764096.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "1-3-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3660,
+        3661,
+        3727
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00854825973511,
+        "requests": 584,
+        "requests_per_second": 16.681640028806463,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 2.455698251724243,
+        "p99_total_latency_of_overlapping_requests_ms": 13.416051864624023,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 3.4383535385131836,
+        "p95_request_latency_ms": 9.486198425292969,
+        "p99_request_latency_ms": 13.416051864624023,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.0001757144928,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.7223126888275146,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.7223126888275146,
+    "reported_observer_recovery_seconds": 0.7220522360000245,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.009608901999996533,
+        "p95_successful_cycle_seconds": 0.009608901999996533,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.009608901999996533
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20565192000003663,
+        "p95_successful_cycle_seconds": 0.20565192000003663,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20565192000003663
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.009143976000018483,
+        "p95_successful_cycle_seconds": 0.009143976000018483,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.009143976000018483
+      },
+      "first_post_fault_success_seconds": 0.6347742080688477
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20565192000003663,
+      "p95_all_completed_cycle_seconds": 0.20565192000003663,
+      "longest_success_gap_seconds": 0.9559743404388428,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.759556587999896,
+      "pause_fraction": 0.2502717889034128,
+      "max_pause_seconds": 0.2505937839999888,
+      "minimum_pause_seconds": 0.25012249100001327,
+      "max_schedule_slip_seconds": 0.004933477000008679,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.0001757144928
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": null,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 1.04,
+        "cpu_sample_interval_seconds": 35.11268854141235,
+        "max_resident_memory_bytes": 303575040.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.026243277000000037,
+        "backend_commit_count_delta": 57.0,
+        "cpu_seconds_delta": 0.2899999999999998,
+        "cpu_sample_interval_seconds": 35.06826853752136,
+        "max_resident_memory_bytes": 52924416.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "2-1-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2384,
+        2385,
+        2453
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00757598876953,
+        "requests": 584,
+        "requests_per_second": 16.682103330643283,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 1.429006814956665,
+        "p99_total_latency_of_overlapping_requests_ms": 6.651163101196289,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.194523811340332,
+        "p95_request_latency_ms": 4.970073699951172,
+        "p99_request_latency_ms": 6.651163101196289,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00020432472229,
+        "requests": 584,
+        "requests_per_second": 16.685616877599006,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 2.389401435852051,
+        "p99_total_latency_of_overlapping_requests_ms": 34.51418876647949,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.2275447845458984,
+        "p95_request_latency_ms": 4.940986633300781,
+        "p99_request_latency_ms": 34.51418876647949,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.6728994846343994,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.6728994846343994,
+    "reported_observer_recovery_seconds": 0.672597866999979,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.6728994846343994,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.008097224000039205,
+        "p95_successful_cycle_seconds": 0.008097224000039205,
+        "completed_inside_window": 47,
+        "successful_inside_window": 47,
+        "p95_successful_completed_inside_window_seconds": 0.00801479599999766
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20187890800002606,
+        "p95_successful_cycle_seconds": 0.20187890800002606,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20187890800002606
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.007637205999969865,
+        "p95_successful_cycle_seconds": 0.007637205999969865,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.007637205999969865
+      },
+      "first_post_fault_success_seconds": 0.6507999897003174
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20187890800002606,
+      "p95_all_completed_cycle_seconds": 0.20187890800002606,
+      "longest_success_gap_seconds": 0.9741792678833008,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.757135677000065,
+      "pause_fraction": 0.2502024158417409,
+      "max_pause_seconds": 0.25053922400002193,
+      "minimum_pause_seconds": 0.2501127549999751,
+      "max_schedule_slip_seconds": 0.004333316000042942,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.00020432472229
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.3298797607421875,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 2.3200000000000003,
+        "cpu_sample_interval_seconds": 35.058220624923706,
+        "max_resident_memory_bytes": 307748864.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.033306064999999954,
+        "backend_commit_count_delta": 79.0,
+        "cpu_seconds_delta": 0.45000000000000007,
+        "cpu_sample_interval_seconds": 35.03531074523926,
+        "max_resident_memory_bytes": 54984704.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "2-2-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3010,
+        3011,
+        3081
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.007853507995605,
+        "requests": 584,
+        "requests_per_second": 16.681971085905555,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 1.586538314819336,
+        "p99_total_latency_of_overlapping_requests_ms": 8.087873458862305,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.285480499267578,
+        "p95_request_latency_ms": 6.0138702392578125,
+        "p99_request_latency_ms": 8.087873458862305,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00017547607422,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.6734848022460938,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.6734848022460938,
+    "reported_observer_recovery_seconds": 0.6730299709999485,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.008087576000036734,
+        "p95_successful_cycle_seconds": 0.008087576000036734,
+        "completed_inside_window": 47,
+        "successful_inside_window": 47,
+        "p95_successful_completed_inside_window_seconds": 0.008087576000036734
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20465146399999412,
+        "p95_successful_cycle_seconds": 0.20465146399999412,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20465146399999412
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.00797786499998665,
+        "p95_successful_cycle_seconds": 0.00797786499998665,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.00797786499998665
+      },
+      "first_post_fault_success_seconds": 0.6438968181610107
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20465146399999412,
+      "p95_all_completed_cycle_seconds": 0.20465146399999412,
+      "longest_success_gap_seconds": 0.9774818420410156,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.756706639000015,
+      "pause_fraction": 0.2501903639022043,
+      "max_pause_seconds": 0.2503809489999753,
+      "minimum_pause_seconds": 0.2501186759999996,
+      "max_schedule_slip_seconds": 0.004332992000001923,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.00017547607422
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": null,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 0.79,
+        "cpu_sample_interval_seconds": 35.054829835891724,
+        "max_resident_memory_bytes": 295260160.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.011649048000000023,
+        "backend_commit_count_delta": 58.0,
+        "cpu_seconds_delta": 0.22999999999999998,
+        "cpu_sample_interval_seconds": 35.03500556945801,
+        "max_resident_memory_bytes": 52162560.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "2-3-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3392,
+        3393,
+        3456
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.009108543395996,
+        "requests": 584,
+        "requests_per_second": 16.681373056845914,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 1.7107596397399902,
+        "p99_total_latency_of_overlapping_requests_ms": 8.939027786254883,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.3674964904785156,
+        "p95_request_latency_ms": 6.512880325317383,
+        "p99_request_latency_ms": 8.939027786254883,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.0002326965332,
+        "requests": 584,
+        "requests_per_second": 16.685603351941303,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 3.1506505012512207,
+        "p99_total_latency_of_overlapping_requests_ms": 120.5899715423584,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.6340484619140625,
+        "p95_request_latency_ms": 7.982015609741211,
+        "p99_request_latency_ms": 120.5899715423584,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.6741964817047119,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.6741964817047119,
+    "reported_observer_recovery_seconds": 0.6738473650000287,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.6741964817047119,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.008142634000023463,
+        "p95_successful_cycle_seconds": 0.008142634000023463,
+        "completed_inside_window": 47,
+        "successful_inside_window": 47,
+        "p95_successful_completed_inside_window_seconds": 0.00813424099999338
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20344229300002326,
+        "p95_successful_cycle_seconds": 0.20344229300002326,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20344229300002326
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.008216282999910618,
+        "p95_successful_cycle_seconds": 0.008216282999910618,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.008216282999910618
+      },
+      "first_post_fault_success_seconds": 0.6467509269714355
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20344229300002326,
+      "p95_all_completed_cycle_seconds": 0.20344229300002326,
+      "longest_success_gap_seconds": 0.9762845039367676,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.758860337999863,
+      "pause_fraction": 0.25025148872417163,
+      "max_pause_seconds": 0.25059874400000126,
+      "minimum_pause_seconds": 0.25013083800001823,
+      "max_schedule_slip_seconds": 0.006462695999971402,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.0002326965332
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.3417136669158936,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 2.4800000000000004,
+        "cpu_sample_interval_seconds": 35.056483030319214,
+        "max_resident_memory_bytes": 306720768.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 4.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.039807928000000034,
+        "backend_commit_count_delta": 80.0,
+        "cpu_seconds_delta": 0.48,
+        "cpu_sample_interval_seconds": 35.03438973426819,
+        "max_resident_memory_bytes": 54484992.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "3-1-fault-only",
+    "treatment": {
+      "treatment": "fault-only",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": false,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2203,
+        2204,
+        2271
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00749897956848,
+        "requests": 584,
+        "requests_per_second": 16.682140027793515,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 2.2504565715789795,
+        "p99_total_latency_of_overlapping_requests_ms": 19.55413818359375,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.97701358795166,
+        "p95_request_latency_ms": 8.37397575378418,
+        "p99_request_latency_ms": 19.55413818359375,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.000179290771484,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.6936290264129639,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.6936290264129639,
+    "reported_observer_recovery_seconds": 0.6933709330000113,
+    "workload_convergence_applicable": false,
+    "workload_convergence_seconds": null,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.013803072000001748,
+        "p95_successful_cycle_seconds": 0.013803072000001748,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.013803072000001748
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.19639423599998906,
+        "p95_successful_cycle_seconds": 0.19639423599998906,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.19639423599998906
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.009986525000002189,
+        "p95_successful_cycle_seconds": 0.009986525000002189,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.009986525000002189
+      },
+      "first_post_fault_success_seconds": 0.6537189483642578
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.19639423599998906,
+      "p95_all_completed_cycle_seconds": 0.19639423599998906,
+      "longest_success_gap_seconds": 0.9691460132598877,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.758638698000027,
+      "pause_fraction": 0.25024553803669863,
+      "max_pause_seconds": 0.250617604999988,
+      "minimum_pause_seconds": 0.2501034330000067,
+      "max_schedule_slip_seconds": 0.005200555999991252,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.000179290771484
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": null,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 1.0099999999999998,
+        "cpu_sample_interval_seconds": 35.070910930633545,
+        "max_resident_memory_bytes": 306266112.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.04873842300000014,
+        "backend_commit_count_delta": 58.0,
+        "cpu_seconds_delta": 0.25,
+        "cpu_sample_interval_seconds": 35.04277682304382,
+        "max_resident_memory_bytes": 53178368.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "3-2-default",
+    "treatment": {
+      "treatment": "default",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "10s (inherits interval)",
+      "concurrent": 4,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        2590,
+        2591,
+        2654
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.008689880371094,
+        "requests": 584,
+        "requests_per_second": 16.681572546576245,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 2.033747434616089,
+        "p99_total_latency_of_overlapping_requests_ms": 10.010957717895508,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.877473831176758,
+        "p95_request_latency_ms": 7.796049118041992,
+        "p99_request_latency_ms": 10.010957717895508,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00023794174194,
+        "requests": 584,
+        "requests_per_second": 16.685600851401944,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 3.911092519760132,
+        "p99_total_latency_of_overlapping_requests_ms": 192.7809715270996,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 3.0434131622314453,
+        "p95_request_latency_ms": 8.860111236572266,
+        "p99_request_latency_ms": 192.7809715270996,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.6926572322845459,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.6926572322845459,
+    "reported_observer_recovery_seconds": 0.6923237800000095,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.6926572322845459,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.0109314819999895,
+        "p95_successful_cycle_seconds": 0.0109314819999895,
+        "completed_inside_window": 47,
+        "successful_inside_window": 47,
+        "p95_successful_completed_inside_window_seconds": 0.010185471999989204
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.20551892099999236,
+        "p95_successful_cycle_seconds": 0.20551892099999236,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.20551892099999236
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.011362773999991305,
+        "p95_successful_cycle_seconds": 0.011362773999991305,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.011362773999991305
+      },
+      "first_post_fault_success_seconds": 0.634185791015625
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.20551892099999236,
+      "p95_all_completed_cycle_seconds": 0.20551892099999236,
+      "longest_success_gap_seconds": 0.9584612846374512,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.757993947000045,
+      "pause_fraction": 0.2502266973606799,
+      "max_pause_seconds": 0.2505664749999994,
+      "minimum_pause_seconds": 0.25012970000000223,
+      "max_schedule_slip_seconds": 0.005399112000020523,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.00023794174194
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.360527515411377,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 2.8,
+        "cpu_sample_interval_seconds": 35.0707004070282,
+        "max_resident_memory_bytes": 309133312.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 2.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.05332126799999991,
+        "backend_commit_count_delta": 82.0,
+        "cpu_seconds_delta": 0.55,
+        "cpu_sample_interval_seconds": 35.04484677314758,
+        "max_resident_memory_bytes": 53460992.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  },
+  {
+    "run": "3-3-tuned",
+    "treatment": {
+      "treatment": "tuned",
+      "apps": 8,
+      "objects": 32,
+      "interval": "10s",
+      "retryInterval": "30s",
+      "concurrent": 1,
+      "fault_seconds": 35,
+      "controller_during_fault": true,
+      "critical_identity": "system:serviceaccount:janus-critical:recovery",
+      "critical_cycle_spacing_seconds": 0.73,
+      "pulse_pause_seconds": 0.25,
+      "pulse_period_seconds": 1.0,
+      "fault_mode": "etcd-pulse",
+      "controller_sha256": "8065052997318646e734597f5c760b436480ff2f5611e1aaeecd7bb4f5769dba",
+      "scenario_sha256": "df138dc5dcf88530b14eca48c990d8d0a9d4bdf52b3d2a088087b7cb81551a95",
+      "runner_sha256": "8e23148b451d12dda5a1a471f472a921a91355c2737025fb7aa5b474b1213fe1",
+      "fault_driver_sha256": "618e6e34fd40a908416a7448f6997333e7cc9776c4ce8ebe2c9ab755bbc9e834",
+      "crd_sha256": {
+        "buckets.yaml": "86c81cb80ed002322f27a4a4042422fc04d58b418863711d09ccf85e7faf304e",
+        "gitrepositories.yaml": "ae4d504172dd9504b38d4e770842fcc086168e83707308dd56cba708f3c1daa0",
+        "kustomizations.yaml": "dec77e391bff9307e47898d2d7448c5083a49b85700f6f870c7849449e11aad0",
+        "ocirepositories.yaml": "dcb7198a1c747ad96b8ca5218d2780896800306098497159fa77ecd7aba9a886",
+        "externalartifacts.yaml": "f78536e2c0c6719221adff02da257bf3d2dc20dcd9636ce304656fa3f320c102"
+      },
+      "controller_image": "ghcr.io/fluxcd/kustomize-controller@sha256:37db29b25dae35b881a5e064acedb0cc954442da453a39eaa0eab7a90dbecc4e"
+    },
+    "cleanup": {
+      "processes_stopped": true,
+      "pids": [
+        3195,
+        3196,
+        3262
+      ]
+    },
+    "phases": {
+      "healthy": {
+        "duration_seconds": 35.00830912590027,
+        "requests": 584,
+        "requests_per_second": 16.681753977313292,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "overlapping_request_seconds": 1.7223737239837646,
+        "p99_total_latency_of_overlapping_requests_ms": 7.721900939941406,
+        "status_codes": {
+          "200": 544,
+          "201": 40
+        },
+        "verbs": {
+          "patch": 416,
+          "get": 128,
+          "create": 40
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.5354623794555664,
+        "p95_request_latency_ms": 6.051063537597656,
+        "p99_request_latency_ms": 7.721900939941406,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "fault": {
+        "duration_seconds": 35.00019454956055,
+        "requests": 584,
+        "requests_per_second": 16.68562153770464,
+        "requests_overlapping_phase": 584,
+        "overlapping_status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "overlapping_request_seconds": 5.172736883163452,
+        "p99_total_latency_of_overlapping_requests_ms": 251.2359619140625,
+        "status_codes": {
+          "200": 552,
+          "201": 32
+        },
+        "verbs": {
+          "patch": 424,
+          "get": 128,
+          "create": 32
+        },
+        "workload_write_requests_including_dry_run": 160,
+        "median_request_latency_ms": 2.6559829711914062,
+        "p95_request_latency_ms": 6.227970123291016,
+        "p99_request_latency_ms": 251.2359619140625,
+        "admission_requests_received": 160,
+        "admission_decisions_deny": 0
+      },
+      "recovery": {
+        "duration_seconds": 0.689964771270752,
+        "requests": 0,
+        "requests_per_second": 0.0,
+        "requests_overlapping_phase": 0,
+        "overlapping_status_codes": {},
+        "overlapping_request_seconds": 0,
+        "p99_total_latency_of_overlapping_requests_ms": null,
+        "status_codes": {},
+        "verbs": {},
+        "workload_write_requests_including_dry_run": 0,
+        "median_request_latency_ms": null,
+        "p95_request_latency_ms": null,
+        "p99_request_latency_ms": null,
+        "admission_requests_received": 0,
+        "admission_decisions_deny": 0
+      }
+    },
+    "recovery_seconds": 0.689964771270752,
+    "reported_observer_recovery_seconds": 0.6896406500000012,
+    "workload_convergence_applicable": true,
+    "workload_convergence_seconds": 0.689964771270752,
+    "critical_client": {
+      "healthy": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.009321061999969515,
+        "p95_successful_cycle_seconds": 0.009321061999969515,
+        "completed_inside_window": 47,
+        "successful_inside_window": 47,
+        "p95_successful_completed_inside_window_seconds": 0.009266768999992792
+      },
+      "fault": {
+        "attempts": 48,
+        "successful_updates": 48,
+        "status_codes": {
+          "200": 48
+        },
+        "p95_cycle_seconds": 0.2055160730000125,
+        "p95_successful_cycle_seconds": 0.2055160730000125,
+        "completed_inside_window": 48,
+        "successful_inside_window": 48,
+        "p95_successful_completed_inside_window_seconds": 0.2055160730000125
+      },
+      "recovery": {
+        "attempts": 20,
+        "successful_updates": 20,
+        "status_codes": {
+          "200": 20
+        },
+        "p95_cycle_seconds": 0.009531051999999818,
+        "p95_successful_cycle_seconds": 0.009531051999999818,
+        "completed_inside_window": 20,
+        "successful_inside_window": 20,
+        "p95_successful_completed_inside_window_seconds": 0.009531051999999818
+      },
+      "first_post_fault_success_seconds": 0.6340887546539307
+    },
+    "pulse": {
+      "completed_cycles_inside_fault": 48,
+      "successful_cycles_inside_fault": 48,
+      "failed_cycles_inside_fault": 0,
+      "cycles_started_inside_finishing_after_fault": 0,
+      "success_fraction": 1.0,
+      "p95_successful_cycle_seconds": 0.2055160730000125,
+      "p95_all_completed_cycle_seconds": 0.2055160730000125,
+      "longest_success_gap_seconds": 0.9597263336181641,
+      "cycles_overlapping_a_pause": 12,
+      "pulse_count": 35,
+      "duplicate_pulse_events": 0,
+      "unmatched_pulses": 0,
+      "pause_seconds": 8.757533726000304,
+      "pause_fraction": 0.2502138584858312,
+      "max_pause_seconds": 0.2505912090000493,
+      "minimum_pause_seconds": 0.25012242600001855,
+      "max_schedule_slip_seconds": 0.005542827999988731,
+      "source_published_inside_fault": true,
+      "fault_duration_seconds": 35.00019454956055
+    },
+    "first_observed_workload_convergence_from_fault_start_seconds": 5.352874279022217,
+    "resource_samples": {
+      "apiserver": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": null,
+        "backend_commit_seconds_delta": null,
+        "backend_commit_count_delta": null,
+        "cpu_seconds_delta": 2.8999999999999995,
+        "cpu_sample_interval_seconds": 35.072437047958374,
+        "max_resident_memory_bytes": 307507200.0,
+        "max_sampled_inqueue_requests": 0.0,
+        "max_sampled_executing_requests": 1.0
+      },
+      "etcd": {
+        "samples": 9,
+        "complete_fault_samples": 7,
+        "has_complete_baseline": true,
+        "has_complete_end": true,
+        "scrape_errors": 0,
+        "max_pending_proposals": 0.0,
+        "backend_commit_seconds_delta": 0.05704563600000004,
+        "backend_commit_count_delta": 89.0,
+        "cpu_seconds_delta": 0.56,
+        "cpu_sample_interval_seconds": 35.0466685295105,
+        "max_resident_memory_bytes": 54730752.0,
+        "max_sampled_inqueue_requests": null,
+        "max_sampled_executing_requests": null
+      }
+    }
+  }
+]

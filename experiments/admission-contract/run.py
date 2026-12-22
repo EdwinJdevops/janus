@@ -7,6 +7,7 @@ import pathlib
 import re
 import secrets
 import signal
+import shutil
 import socket
 import ssl
 import subprocess
@@ -21,15 +22,19 @@ parser.add_argument('--assets', required=True, type=pathlib.Path)
 parser.add_argument('--output', required=True, type=pathlib.Path)
 parser.add_argument('--flux-assets', type=pathlib.Path, help='Run Flux baseline using CRDs and controller binary in this directory')
 parser.add_argument('--treatment', choices=['default', 'tuned', 'fault-only'], default='default')
-parser.add_argument('--fault-mode', choices=['admission', 'etcd-pause'], default='admission')
+parser.add_argument('--fault-mode', choices=['admission', 'etcd-pause', 'etcd-pulse'], default='admission')
 parser.add_argument('--pause-seconds', type=int, default=10)
 args = parser.parse_args()
 if not 1 <= args.pause_seconds <= 60:
     parser.error('--pause-seconds must be between 1 and 60')
 if args.treatment == 'fault-only' and not args.flux_assets:
     parser.error('fault-only requires --flux-assets')
-if args.treatment == 'fault-only' and args.fault_mode != 'etcd-pause':
-    parser.error('fault-only requires --fault-mode etcd-pause')
+if args.treatment == 'fault-only' and args.fault_mode not in ('etcd-pause', 'etcd-pulse'):
+    parser.error('fault-only requires a backend fault mode')
+if args.fault_mode == 'etcd-pulse' and not args.flux_assets:
+    parser.error('etcd-pulse requires --flux-assets')
+if args.fault_mode == 'etcd-pulse' and shutil.disk_usage(tempfile.gettempdir()).free < 1024 ** 3:
+    parser.error('etcd-pulse requires at least 1GiB free in the temporary filesystem; set TMPDIR to a disk-backed directory')
 BIN = args.assets.resolve()
 OUT = args.output.resolve()
 # Refuse to mix evidence from separate runs.

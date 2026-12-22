@@ -9,7 +9,7 @@ Updated December 20, 2026. Local fixture execution is verified. Production inter
 | Baseline and fault evidence | Healthy/fault/recovery audit records, metrics, timestamps, final state and input hashes retained. |
 | Bounded failure and cleanup | Ten- and thirty-five-second backend pauses, watchdog resumption, interruption teardown and recorded child cleanup verified. SIGKILL and hostile local-user isolation are outside this guarantee. |
 | Recovery-critical identity | A separate non-exempt scoped client is measured in all three causal treatments. Authority probes return 200/403/403. |
-| Causal comparison | Nine local cases and three hosted cases verified. Complete backend interruption establishes recovery behavior; partial degradation and incremental intervention benefit remain open. |
+| Causal comparison | Complete interruption and a balanced nine-case intermittent-availability matrix are verified. The latter preserved 432/432 critical transactions without request amplification. Operator-relevant saturation and incremental intervention benefit remain open. |
 | Cloud cost | No cloud infrastructure is required or provisioned by this fixture. A cloud experiment needs an explicit bounded resource plan. |
 | Operator evaluation | No interviews, incident artifacts or independent pilot commitments recorded. |
 

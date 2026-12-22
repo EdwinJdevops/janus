@@ -9,10 +9,13 @@ on:
         options:
           - admission
           - causal
+          - pulse
+          - pulse-matrix
 permissions:
   contents: read
 jobs:
   local-control-plane:
+    if: inputs.profile != 'pulse-matrix'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -46,15 +49,86 @@ jobs:
               --output "$RUNNER_TEMP/janus-evidence/$treatment"
           done
       - name: Verify interruption during backend pause
+        if: inputs.profile != 'pulse'
         run: |
           python3 experiments/admission-contract/check_interruption.py \
             --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
             --flux-assets "$RUNNER_TEMP/janus-assets/flux" \
             --output "$RUNNER_TEMP/janus-evidence/interruption"
+      - name: Verify intermittent backend serviceability
+        if: inputs.profile == 'pulse'
+        run: |
+          for treatment in fault-only default tuned; do
+            python3 experiments/admission-contract/run.py \
+              --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+              --flux-assets "$RUNNER_TEMP/janus-assets/flux" \
+              --fault-mode etcd-pulse --pause-seconds 35 --treatment "$treatment" \
+              --output "$RUNNER_TEMP/janus-evidence/$treatment"
+          done
+          python3 experiments/admission-contract/verify_pulse_evidence.py \
+            "$RUNNER_TEMP/janus-evidence/fault-only" "$RUNNER_TEMP/janus-evidence/default" \
+            "$RUNNER_TEMP/janus-evidence/tuned" --output "$RUNNER_TEMP/janus-evidence/verification.json"
+          python3 experiments/admission-contract/analyze_flux.py \
+            "$RUNNER_TEMP/janus-evidence/fault-only" "$RUNNER_TEMP/janus-evidence/default" \
+            "$RUNNER_TEMP/janus-evidence/tuned" --output "$RUNNER_TEMP/janus-evidence/comparison.json"
+      - name: Verify interruption in paused and runnable phases
+        if: inputs.profile == 'pulse'
+        run: |
+          for phase in paused running; do
+            python3 experiments/admission-contract/check_pulse_interruption.py \
+              --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+              --flux-assets "$RUNNER_TEMP/janus-assets/flux" --phase "$phase" \
+              --output "$RUNNER_TEMP/janus-evidence/interruption-$phase"
+          done
       - name: Retain executable evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: janus-integration-evidence
+          path: ${{ runner.temp }}/janus-evidence
+          retention-days: 7
+  pulse-matrix:
+    if: inputs.profile == 'pulse-matrix'
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned runtime assets
+        run: bash experiments/admission-contract/prepare-assets.sh "$RUNNER_TEMP/janus-assets"
+      - name: Execute balanced treatment block
+        run: |
+          python3 experiments/admission-contract/run-pulse-matrix.py \
+            --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+            --flux-assets "$RUNNER_TEMP/janus-assets/flux" --block '${{ matrix.block }}' \
+            --output "$RUNNER_TEMP/janus-evidence/matrix"
+      - name: Verify recorded block evidence
+        run: |
+          python3 experiments/admission-contract/verify_pulse_evidence.py \
+            "$RUNNER_TEMP/janus-evidence/matrix"/*/ \
+            --output "$RUNNER_TEMP/janus-evidence/verification.json"
+          python3 experiments/admission-contract/analyze_flux.py \
+            "$RUNNER_TEMP/janus-evidence/matrix"/*/ \
+            --output "$RUNNER_TEMP/janus-evidence/comparison.json"
+      - name: Verify admission and both interruption phases
+        if: matrix.block == 1
+        run: |
+          python3 experiments/admission-contract/run.py \
+            --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+            --output "$RUNNER_TEMP/janus-evidence/admission"
+          for phase in paused running; do
+            python3 experiments/admission-contract/check_pulse_interruption.py \
+              --assets "$RUNNER_TEMP/janus-assets/envtest/controller-tools/envtest" \
+              --flux-assets "$RUNNER_TEMP/janus-assets/flux" --phase "$phase" \
+              --output "$RUNNER_TEMP/janus-evidence/interruption-$phase"
+          done
+      - name: Retain block evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: janus-pulse-block-${{ matrix.block }}
           path: ${{ runner.temp }}/janus-evidence
           retention-days: 7
