@@ -6,7 +6,17 @@ import pathlib
 import signal
 import subprocess
 import sys
+import threading
 import time
+
+
+def terminate_owned(process):
+    """A process handle, never a discovered PID, is the watchdog target."""
+    if process.poll() is None:
+        try:
+            process.send_signal(signal.SIGTERM)
+        except ProcessLookupError:
+            pass
 
 
 def main():
@@ -21,6 +31,9 @@ def main():
         '--pause-seconds', '35', '--output', str(args.output)],
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     interrupted = False
+    watchdog = threading.Timer(180, terminate_owned, args=(process,))
+    watchdog.daemon = True
+    watchdog.start()
     try:
         target = 'backend_pulse_paused' if args.phase == 'paused' else 'backend_pulse_resumed'
         for line in process.stdout:
@@ -41,6 +54,8 @@ def main():
             break
         _, errors = process.communicate(timeout=45)
     finally:
+        watchdog.cancel()
+        watchdog.join(timeout=5)
         if process.poll() is None:
             os.killpg(process.pid, signal.SIGCONT)
             os.killpg(process.pid, signal.SIGTERM)

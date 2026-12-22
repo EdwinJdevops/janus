@@ -16,6 +16,7 @@ files=(
   docs/findings/0006-flux-native-controls.md
   docs/findings/0007-bounded-backend-interruption.md
   docs/findings/0009-causal-recovery-controls.md
+  docs/findings/0010-intermittent-backend-availability.md
   docs/launch-gates.md
   docs/experiments/0010-intermittent-backend-protocol.md
   experiments/admission-contract/backend_fault.py
@@ -29,6 +30,9 @@ files=(
   experiments/admission-contract/evidence/2026-12-18/local-comparison.json
   experiments/admission-contract/evidence/2026-12-18/hosted-comparison.json
   experiments/admission-contract/evidence/2026-12-18/retained-verification.json
+  experiments/admission-contract/evidence/2026-12-21/hosted-comparison.json
+  experiments/admission-contract/evidence/2026-12-21/hosted-verification.json
+  experiments/admission-contract/evidence/2026-12-21/calibration-verification.json
 )
 for file in "${files[@]}"; do
   if [[ ! -s "$file" ]]; then

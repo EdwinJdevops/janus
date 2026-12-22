@@ -50,7 +50,10 @@ def main():
             with (args.output / (name + '.driver.log')).open('w') as stream:
                 process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
                 try:
-                    row['exit_code'] = process.wait()
+                    try:
+                        row['exit_code'] = process.wait(timeout=360)
+                    except subprocess.TimeoutExpired:
+                        row['timed_out'] = True
                 finally:
                     if process.poll() is None:
                         os.killpg(process.pid, signal.SIGCONT)
@@ -60,7 +63,7 @@ def main():
                         except subprocess.TimeoutExpired:
                             os.killpg(process.pid, signal.SIGKILL)
                             process.wait()
-                    row['exit_code'] = process.returncode
+                    row['exit_code'] = process.returncode if not row.get('timed_out') else 124
         finally:
             row['finished'] = time.time()
             outcomes.append(row)

@@ -1,0 +1,53 @@
+{
+  "seed": 20261221,
+  "fault_mode": "etcd-pulse",
+  "fault_seconds": 35,
+  "schedule": [
+    {
+      "repeat": 1,
+      "position": 1,
+      "treatment": "default"
+    },
+    {
+      "repeat": 1,
+      "position": 2,
+      "treatment": "tuned"
+    },
+    {
+      "repeat": 1,
+      "position": 3,
+      "treatment": "fault-only"
+    },
+    {
+      "repeat": 2,
+      "position": 1,
+      "treatment": "tuned"
+    },
+    {
+      "repeat": 2,
+      "position": 2,
+      "treatment": "fault-only"
+    },
+    {
+      "repeat": 2,
+      "position": 3,
+      "treatment": "default"
+    },
+    {
+      "repeat": 3,
+      "position": 1,
+      "treatment": "fault-only"
+    },
+    {
+      "repeat": 3,
+      "position": 2,
+      "treatment": "default"
+    },
+    {
+      "repeat": 3,
+      "position": 3,
+      "treatment": "tuned"
+    }
+  ],
+  "selected_block": 1
+}

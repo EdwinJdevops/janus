@@ -69,6 +69,8 @@ def verify(directory):
     result = {
         'run': directory.name, 'treatment': treatment['treatment'],
         'scenario_sha256': treatment['scenario_sha256'], 'checks': checks,
+        'producer_hashes': {name: treatment.get(name) for name in
+                            ('scenario_sha256', 'runner_sha256', 'fault_driver_sha256')},
         'passed': all(checks.values()), 'pulse': pulse, 'resources': analysis['resource_samples'], 'backend_resume_count': len(resumes),
         'backend_pause_seconds': end - begin,
         'expected_revision': revision, 'configmaps': len(objects),

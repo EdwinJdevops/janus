@@ -60,9 +60,6 @@ class AuditPhaseTests(unittest.TestCase):
         self.assertIsNone(percentile([], 0.99))
 
 
-if __name__ == '__main__':
-    unittest.main()
-
 class PulseAccountingTests(unittest.TestCase):
     def test_cross_boundary_cycle_and_pulses(self):
         from analyze_flux import pulse_summary
@@ -120,3 +117,37 @@ class PulseVerifierTests(unittest.TestCase):
         from analyze_flux import resource_summary
         rows = [{'component':'etcd','phase':'fault','started':i,'finished':i+.1,'values':{}} for i in range(7)]
         self.assertEqual(resource_summary(rows)['etcd']['complete_fault_samples'], 0)
+
+class StrictWindowTests(unittest.TestCase):
+    def test_metrics_scrape_crossing_end_is_not_fault_coverage(self):
+        from analyze_flux import resource_summary
+        metrics = {'process_cpu_seconds_total':1,'process_resident_memory_bytes':2,'etcd_server_proposals_pending':0,'etcd_disk_backend_commit_duration_seconds_sum':.1,'etcd_disk_backend_commit_duration_seconds_count':1}
+        rows = [{'component':'etcd','phase':'fault','started':s,'finished':e,'values':metrics} for s,e in [(-1,.1),(0,.1),(9.9,10.1),(10,10.1)]]
+        self.assertEqual(resource_summary(rows,(0,10))['etcd']['complete_fault_samples'],1)
+
+    def test_cycle_and_observed_convergence_end_boundaries(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = pathlib.Path(temporary)
+            for name, value in [('treatment.json',{'treatment':'default','fault_mode':'etcd-pulse'}),('cleanup.json',{'processes_stopped':True})]:
+                (directory/name).write_text(json.dumps(value))
+            base = [{'event':'healthy_started','time':0},{'event':'healthy_ended','time':5},{'event':'fault_started','time':5},{'event':'backend_resumed','time':5.25},{'event':'fault_ended','time':10},{'event':'recovered','time':15,'convergence_seconds':5}]
+            for name in ('audit.jsonl','admissions.jsonl'):
+                (directory/name).write_text('')
+            probes = [{'started':9,'finished':10,'duration_seconds':1,'status':200},{'started':9.5,'finished':10.5,'duration_seconds':1,'status':200},{'started':10,'finished':10.2,'duration_seconds':.2,'status':200}]
+            (directory/'critical-client.jsonl').write_text('\n'.join(map(json.dumps,probes)))
+            for observed, expected in [(9.99,4.99),(10,None),(4,None)]:
+                (directory/'timeline.jsonl').write_text('\n'.join(map(json.dumps,base+[{'event':'workload_observed_during_fault','time':observed}])))
+                result=analyze(directory)
+                self.assertEqual(result['critical_client']['fault']['completed_inside_window'],1)
+                self.assertEqual(result['critical_client']['fault']['successful_updates'],2)
+                self.assertEqual(result['pulse']['completed_cycles_inside_fault'],1)
+                self.assertEqual(result['phases']['fault']['duration_seconds'],5)
+                value=result['first_observed_workload_convergence_from_fault_start_seconds']
+                if expected is None:
+                    self.assertIsNone(value)
+                else:
+                    self.assertAlmostEqual(value,expected)
+
+
+if __name__ == '__main__':
+    unittest.main()
