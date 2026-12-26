@@ -1,6 +1,6 @@
 # Launch and CNCF gates
 
-Verified December 20, 2026. A public engineering preview, production effectiveness and CNCF admission have separate acceptance criteria.
+Updated December 26, 2026. A public engineering preview, production effectiveness and CNCF admission have separate acceptance criteria.
 
 ## Public engineering preview
 
@@ -15,7 +15,7 @@ The [balanced intermittent-backend matrix](findings/0010-intermittent-backend-av
 | Open gate | Required evidence |
 | --- | --- |
 | Attributable degradation | Intermittent backend availability is now tested with balanced ordering and serviceable recovery traffic. An operator-backed workload/failure scenario that establishes attributable overload remains open. |
-| Native alternatives | Default/tuned comparisons now include complete and intermittent interruption. Neither establishes incremental intervention benefit. Complete the pinned source call graphs and operator-relevant saturation/operational-burden comparison. |
+| Native alternatives | Default/tuned comparisons include complete and intermittent interruption. Scoped admission and Flux scheduling source audits are recorded in the source register. Transitive scheduling, APF saturation and operator-relevant operational burden remain open. |
 | JANUS mechanism | A demonstrated gap followed by a deployable, reversible component with minimum authority and an explicit decision/configuration model. No production intervention is implemented today. |
 | Correctness and recovery | Concurrent edits, ownership conflicts, restarts, stale/missing telemetry, partial updates, rollback, termination and version compatibility. |
 | Security and supply chain | Review of the final production surface, dependency/image vulnerability assessment, release verification and resolved provenance scope. Verified Flux image signature and source attestation do not establish image SLSA provenance or absence of vulnerabilities. |
@@ -25,7 +25,7 @@ Acceptance details live in [delivery acceptance](delivery-acceptance.md). Eviden
 
 ## CNCF Sandbox submission
 
-The [official submission guide](https://contribute.cncf.io/projects/submit-project/) identifies Sandbox as the primary entry route. The [current application form](https://github.com/cncf/sandbox/blob/4fdca68962be25017426d88f47b6f66392c7e490/.github/ISSUE_TEMPLATE/application.yml), checked against its October 29, 2026 revision, lists these gates. Recheck the live form before submission.
+The [official submission guide](https://contribute.cncf.io/projects/submit-project/) identifies Sandbox as the primary entry route. The [current application form](https://github.com/cncf/sandbox/blob/4fdca68962be25017426d88f47b6f66392c7e490/.github/ISSUE_TEMPLATE/application.yml), rechecked December 26 against its unchanged October 29 revision, lists these gates. Recheck the live form before submission.
 
 | Requirement | JANUS state |
 | --- | --- |
