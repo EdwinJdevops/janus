@@ -6,6 +6,8 @@ files=(
   docs/hypotheses.md
   docs/experiment-protocol.md
   docs/source-audit.md
+  docs/audits/kubernetes-v1.37-admission.md
+  docs/audits/flux-v1.10.1-retry.md
   docs/operator-validation.md
   docs/experiment-readiness.md
   docs/decisions/0001-validation-before-implementation.md
